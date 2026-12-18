@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="vi">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="pro-upgrade.css">
+<link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="pro-upgrade.css">
+  <link rel="stylesheet" href="ui-nextgen.css">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HLV Bóng Đá Pro: Ngoại Hạng Anh - Ultimate Edition</title>
+<style>
+:root {
+  --bg:#060c17; --card:#0e182a; --card2:#152238; --border:#1f314d;
+  --em:#10b981; --em-dark:#065f46; --gold:#fbbf24; --red:#ef4444; --blue:#3b82f6;
+  --txt:#f8fafc; --muted:#94a3b8;
+}
+* { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
+body { background:var(--bg); color:var(--txt); min-height:100vh; padding-bottom:76px; overflow-x:hidden; }
+button { cursor:pointer; border:none; border-radius:8px; font-weight:700; transition:.15s; font-size:12.5px; }
+button:hover { filter:brightness(1.08); }
+button:disabled { opacity:.45; cursor:not-allowed; }
+input, select, textarea { background:#08101d; color:var(--txt); border:1px solid var(--border); border-radius:8px; padding:7px 10px; font-size:12.5px; }
+.btn { background:var(--em); color:#022c22; padding:8px 13px; }
+.btn-gold { background:var(--gold); color:#1e1b4b; padding:8px 13px; }
+.btn-red { background:var(--red); color:#fff; padding:8px 13px; }
+.btn-dark { background:var(--card2); color:var(--txt); border:1px solid var(--border); padding:7px 12px; }
+.badge { display:inline-block; padding:2px 7px; border-radius:6px; font-size:10.5px; font-weight:800; }
+.pos-GK { background:#f59e0b25; color:#fbbf24; border:1px solid #f59e0b60; }
+.pos-DEF { background:#3b82f625; color:#60a5fa; border:1px solid #3b82f660; }
+.pos-MID { background:#10b98125; color:#34d399; border:1px solid #10b98160; }
+.pos-FWD { background:#ef444425; color:#f87171; border:1px solid #ef444460; }
+
+/* Header & Nav */
+.topbar { position:sticky; top:0; z-index:50; background:rgba(10,18,32,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--border); padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+.container { max-width:1120px; margin:0 auto; padding:12px; }
+.grid { display:grid; gap:12px; }
+.g2 { grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); }
+.g3 { grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); }
+.g4 { grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px; box-shadow:0 8px 24px rgba(0,0,0,.35); }
+.card-title { font-size:14px; font-weight:800; color:var(--gold); margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; }
+
+.bottom-nav { position:fixed; bottom:0; left:0; right:0; z-index:60; background:#09111f; border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(7,1fr); padding:5px 4px; gap:3px; }
+.nav-btn { background:transparent; color:var(--muted); padding:6px 2px; display:flex; flex-direction:column; align-items:center; gap:2px; font-size:10.5px; border-radius:8px; }
+.nav-btn.active { background:#10b98120; color:var(--em); border:1px solid #10b98150; }
+
+/* Bars & Tables */
+.bar-bg { height:8px; background:#08101d; border-radius:99px; overflow:hidden; margin-top:4px; }
+.bar-fill { height:100%; border-radius:99px; transition:width .3s; }
+table { width:100%; border-collapse:collapse; font-size:12px; }
+th, td { padding:7px 6px; text-align:left; border-bottom:1px solid #16243b; }
+th { color:var(--muted); font-size:11px; }
+tr.my-row { background:#10b9811c; font-weight:700; }
+tr.ucl-row td:first-child { border-left:3px solid var(--blue); }
+tr.uel-row td:first-child { border-left:3px solid var(--gold); }
+tr.rel-row td:first-child { border-left:3px solid var(--red); }
+
+/* 2D Tactical Pitch */
+.pitch-2d { position:relative; width:100%; height:410px; background:linear-gradient(180deg,#0b5d3b 0%,#0e6f47 50%,#0b5d3b 100%); border:2px solid #ffffff55; border-radius:12px; overflow:hidden; }
+.pitch-line-mid { position:absolute; top:50%; left:0; right:0; height:1.5px; background:#ffffff44; }
+.pitch-circle { position:absolute; top:50%; left:50%; width:76px; height:76px; border:1.5px solid #ffffff44; border-radius:50%; transform:translate(-50%,-50%); }
+.pitch-box-top { position:absolute; top:0; left:50%; width:150px; height:58px; border:1.5px solid #ffffff44; border-top:none; transform:translateX(-50%); }
+.pitch-box-bot { position:absolute; bottom:0; left:50%; width:150px; height:58px; border:1.5px solid #ffffff44; border-bottom:none; transform:translateX(-50%); }
+.p-node { position:absolute; transform:translate(-50%,-50%); width:68px; text-align:center; cursor:pointer; user-select:none; transition:.18s; }
+.p-avatar { width:36px; height:36px; margin:0 auto 2px; border-radius:50%; background:#091322; border:2px solid var(--em); display:flex; align-items:center; justify-content:center; font-weight:900; font-size:12px; color:#fff; position:relative; }
+.p-node.selected .p-avatar { border-color:var(--gold); box-shadow:0 0 14px var(--gold); transform:scale(1.12); }
+.p-name-tag { background:rgba(6,12,23,.88); padding:2px 5px; border-radius:5px; font-size:10px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* Modals & VAR & Toast */
+.modal-wrap { position:fixed; inset:0; z-index:200; background:rgba(3,7,15,.88); backdrop-filter:blur(5px); display:none; align-items:center; justify-content:center; padding:12px; }
+.modal-box { background:var(--card); border:1.5px solid var(--em); border-radius:16px; max-width:760px; width:100%; max-height:90vh; overflow-y:auto; padding:16px; }
+#var-popup { position:fixed; top:16px; left:50%; transform:translateX(-50%); z-index:300; background:#090d16; border:2px solid var(--gold); border-radius:12px; padding:12px 18px; min-width:290px; text-align:center; display:none; box-shadow:0 12px 35px rgba(0,0,0,.85); }
+#toast { position:fixed; bottom:82px; left:50%; transform:translateX(-50%); z-index:350; background:var(--em); color:#022c22; font-weight:800; padding:8px 16px; border-radius:99px; font-size:12.5px; display:none; box-shadow:0 6px 20px rgba(0,0,0,.6); }
+canvas#matchCanvas { width:100%; max-width:640px; height:auto; aspect-ratio:16/10; background:#0c633e; border:2px solid #ffffff66; border-radius:10px; display:block; margin:0 auto; }
+.club-pick-card { background:var(--card2); border:1.5px solid var(--border); border-radius:11px; padding:10px; cursor:pointer; transition:.15s; }
+.club-pick-card.active { border-color:var(--gold); box-shadow:0 0 0 2px #fbbf2444; background:#1c2c47; }
+</style>
+</head>
+<body>
+
+<div id="var-popup"></div>
+<div id="toast"></div>
+
+<!-- MÀN HÌNH KHỞI TẠO SỰ NGHIỆP -->
+<div id="setup-screen" class="container" style="display:none; padding-top:20px;">
+  <div class="card" style="border-color:var(--gold);">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+      <div>
+        <h1 style="font-size:21px;color:var(--gold);">🦁 HLV BÓNG ĐÁ PRO: NGOẠI HẠNG ANH (ULTIMATE)</h1>
+        <p style="font-size:12.5px;color:var(--muted);">Đầy đủ 20 CLB & Cầu thủ tên thật • Sân 2D Trực tiếp • VAR & xG • Đấu trường Ăn 6 • Bảng Quản trị</p>
+      </div>
+      <button class="btn-dark" onclick="openBackupModal()">📥 Nhập Mã Save</button>
+    </div>
+
+    <div class="grid g3" style="margin-bottom:12px;">
+      <div>
+        <label style="font-size:11.5px;color:var(--muted);">Tên Huấn luyện viên</label>
+        <input id="inp-manager" value="HLV Trưởng" style="width:100%;margin-top:4px;">
+      </div>
+      <div>
+        <label style="font-size:11.5px;color:var(--muted);">Tùy chỉnh Tên CLB</label>
+        <input id="inp-clubname" value="Arsenal" style="width:100%;margin-top:4px;">
+      </div>
+      <div>
+        <label style="font-size:11.5px;color:var(--muted);">Hợp đồng Tài trợ Mùa giải</label>
+        <select id="inp-sponsor" style="width:100%;margin-top:4px;">
+          <option value="safe">Standard Chartered: +£25M ngay (An toàn)</option>
+          <option value="top4">Emirates Pro: +£12M ngay, thưởng £35M nếu Top 4</option>
+          <option value="champ">Etihad Gold: +£5M ngay, thưởng £65M nếu Vô địch EPL</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card-title"><span>Chọn Câu Lạc Bộ Ngoại Hạng Anh (20 CLB)</span><span id="setup-ovr-preview" style="color:var(--em);"></span></div>
+    <div id="club-grid" class="grid g4" style="max-height:310px;overflow-y:auto;padding-right:4px;"></div>
+
+    <div class="card" style="margin-top:12px;background:#09111f;">
+      <div style="font-size:12px;font-weight:800;color:var(--em);margin-bottom:6px;">Danh sách 18 Cầu thủ Tên thật của CLB đang chọn:</div>
+      <div id="setup-squad-preview" style="display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px;"></div>
+    </div>
+
+    <div style="margin-top:14px;text-align:right;">
+      <button class="btn-gold" style="padding:11px 24px;font-size:14px;" onclick="startNewCareer()">✍️ Ký Hợp Đồng & Bắt Đầu Mùa Giải</button>
+    </div>
+  </div>
+</div>
+
+<!-- GIAO DIỆN CHÍNH -->
+<div id="main-app" style="display:none;">
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div id="hdr-badge" style="width:36px;height:36px;"></div>
+      <div>
+        <div style="font-weight:900;font-size:14.5px;" id="hdr-club">Arsenal</div>
+        <div style="font-size:11px;color:var(--muted);" id="hdr-sub">HLV • Mùa 1 • Vòng 1/38</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="badge" style="background:#10b98122;color:var(--em);font-size:12px;padding:5px 9px;" id="hdr-budget">£85.0M</span>
+      <span class="badge" style="background:#fbbf2422;color:var(--gold);font-size:12px;padding:5px 9px;" id="hdr-conf">BLĐ: 80%</span>
+      <button class="btn-dark" id="btn-sound" onclick="toggleSound()">🔊 Âm thanh</button>
+      <button class="btn-dark" onclick="openBackupModal()">💾 Lưu/Nhập</button>
+      <button class="btn-red" style="padding:6px 10px;" onclick="confirmReset()">Chơi mới</button>
+    </div>
+  </div>
+
+  <div class="container" id="view-container"></div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn active" data-tab="overview" onclick="switchTab('overview')"><span>🏠</span><span>Tổng quan</span></button>
+    <button class="nav-btn" data-tab="squad" onclick="switchTab('squad')"><span>📋</span><span>Đội hình</span></button>
+    <button class="nav-btn" data-tab="transfer" onclick="switchTab('transfer')"><span>💸</span><span>Chuyển nhượng</span></button>
+    <button class="nav-btn" data-tab="youth" onclick="switchTab('youth')"><span>🌱</span><span>Học viện & Sân</span></button>
+    <button class="nav-btn" data-tab="table" onclick="switchTab('table')"><span>🏆</span><span>BXH & Ăn 6</span></button>
+    <button class="nav-btn" data-tab="history" onclick="switchTab('history')"><span>🏛️</span><span>Truyền thống</span></button>
+    <button class="nav-btn" data-tab="editor" onclick="switchTab('editor')"><span>🛠️</span><span>Quản trị</span></button>
+  </div>
+</div>
+
+<!-- MODAL TRẬN ĐẤU TRỰC TIẾP 2D + VAR + xG + HỌP BÁO -->
+<div class="modal-wrap" id="match-modal">
+  <div class="modal-box" style="max-width:860px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+      <span class="badge" style="background:#fbbf2425;color:var(--gold);font-size:12px;" id="m-comp-label">Ngoại Hạng Anh</span>
+      <div style="display:flex;gap:5px;align-items:center;">
+        <button class="btn-dark" onclick="setMatchSpeed(1)" id="sp-1">1x</button>
+        <button class="btn-dark" onclick="setMatchSpeed(2)" id="sp-2">2x</button>
+        <button class="btn-dark" onclick="setMatchSpeed(4)" id="sp-4">4x</button>
+        <button class="btn-gold" onclick="instantFinishMatch()" id="btn-instant">⏩ Xem ngay</button>
+      </div>
+    </div>
+
+    <div class="card" style="background:#08101d;text-align:center;padding:10px;margin-bottom:10px;">
+      <div style="display:flex;justify-content:space-around;align-items:center;">
+        <div style="width:38%;text-align:right;font-weight:900;font-size:15px;" id="m-home-name">Home</div>
+        <div style="font-size:26px;font-weight:900;color:var(--gold);padding:0 12px;" id="m-score">0 - 0</div>
+        <div style="width:38%;text-align:left;font-weight:900;font-size:15px;" id="m-away-name">Away</div>
+      </div>
+      <div style="font-size:12px;color:var(--em);font-weight:800;margin-top:3px;" id="m-clock">00'</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:3px;" id="m-scorers"></div>
+    </div>
+
+    <canvas id="matchCanvas" width="640" height="400"></canvas>
+
+    <!-- Chỉ đạo đường biên & Chiến thuật trong trận -->
+    <div id="m-live-controls" class="card" style="margin-top:10px;padding:10px;">
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;align-items:center;">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="btn-dark" onclick="useShout('tighten')">🛡️ Tập trung!</button>
+          <button class="btn-dark" onclick="useShout('allout')">🔥 Tất tay!</button>
+          <button class="btn-dark" onclick="useShout('praise')">👏 Khen ngợi!</button>
+        </div>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+          <select id="m-form-sel" onchange="changeLiveTactics()"></select>
+          <select id="m-style-sel" onchange="changeLiveTactics()"></select>
+          <button class="btn" onclick="autoSubTired()">🔄 Thay người nhanh (<span id="m-subs-left">5</span>)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bình luận & Thống kê xG -->
+    <div class="grid g2" style="margin-top:10px;">
+      <div class="card" style="max-height:175px;overflow-y:auto;background:#08101d;" id="m-log"></div>
+      <div class="card" style="background:#08101d;" id="m-stats-panel"></div>
+    </div>
+
+    <!-- Họp báo sau trận & Đóng -->
+    <div id="m-post-panel" style="display:none;margin-top:10px;"></div>
+  </div>
+</div>
+
+<!-- MODAL ĐÀM PHÁN / SAO LƯU / HỘP THOẠI -->
+<div class="modal-wrap" id="generic-modal">
+  <div class="modal-box" id="generic-modal-body"></div>
+</div>
+
+<script>
+/* =========================================================================
+   1. KHO LƯU TRỮ AN TOÀN & ÂM THANH SÂN CỎ WEB AUDIO API
+   ========================================================================= */
+const SAVE_KEY = 'hlv_epl_complete_edition_v2';
+const SafeStore = {
+  mem: {},
+  get(k) { try { return localStorage.getItem(k); } catch(e) { return this.mem[k] || null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch(e) { this.mem[k] = v; } },
+  del(k) { try { localStorage.removeItem(k); } catch(e) { delete this.mem[k]; } }
+};
+
+const Sound = {
+  ctx: null,
+  init() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); } },
+  tone(freq, type, dur, delay = 0, vol = 0.14) {
+    if (!S || !S.sound) return;
+    try {
+      this.init(); if (!this.ctx) return;
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+      g.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+      o.connect(g); g.connect(this.ctx.destination);
+      o.start(this.ctx.currentTime + delay); o.stop(this.ctx.currentTime + delay + dur);
+    } catch(e) {}
+  },
+  whistle() { this.tone(2750,'sine',0.22,0,0.18); this.tone(2900,'sine',0.38,0.26,0.18); },
+  goal() { [523,659,784,1046].forEach((f,i)=>this.tone(f,'triangle',0.32,i*0.1,0.22)); },
+  varBeep(ok) {
+    if (ok === undefined) { this.tone(880,'square',0.12,0); this.tone(880,'square',0.12,0.18); }
+    else if (ok) { this.tone(587,'triangle',0.15,0); this.tone(880,'triangle',0.3,0.16); }
+    else { this.tone(310,'sawtooth',0.22,0); this.tone(230,'sawtooth',0.32,0.24); }
+  }
+};
+
+/* =========================================================================
+   2. CƠ SỞ DỮ LIỆU 100% CẦU THỦ TÊN THẬT (20 EPL + 4 CHAMP + 8 UCL + CHUYỂN NHƯỢNG)
+   ========================================================================= */
+const RAW_EPL = [
+  { id:'ars', name:'Arsenal', c1:'#ef0107', c2:'#ffffff', stadium:'Emirates Stadium', budget:95, roster:'David Raya|GK|86|29,Neto|GK|79|35,William Saliba|DEF|88|23,Gabriel Magalhaes|DEF|87|26,Ben White|DEF|85|27,Jurrien Timber|DEF|83|23,Riccardo Calafiori|DEF|82|22,Oleksandr Zinchenko|DEF|80|27,Declan Rice|MID|88|25,Martin Odegaard|MID|89|25,Mikel Merino|MID|84|28,Thomas Partey|MID|82|31,Jorginho|MID|81|32,Ethan Nwaneri|MID|76|17,Bukayo Saka|FWD|88|23,Kai Havertz|FWD|84|25,Gabriel Martinelli|FWD|84|23,Leandro Trossard|FWD|83|29' },
+  { id:'mci', name:'Manchester City', c1:'#6cabdd', c2:'#ffffff', stadium:'Etihad Stadium', budget:115, roster:'Ederson|GK|88|31,Stefan Ortega|GK|82|31,Ruben Dias|DEF|88|27,Josko Gvardiol|DEF|86|22,Manuel Akanji|DEF|85|29,John Stones|DEF|85|30,Kyle Walker|DEF|83|34,Rico Lewis|DEF|80|19,Rodri|MID|91|28,Kevin De Bruyne|MID|90|33,Bernardo Silva|MID|88|30,Phil Foden|MID|88|24,Mateo Kovacic|MID|84|30,Ilkay Gundogan|MID|85|34,Erling Haaland|FWD|91|24,Jeremy Doku|FWD|83|22,Savinho|FWD|83|20,Jack Grealish|FWD|83|29' },
+  { id:'liv', name:'Liverpool', c1:'#c8102e', c2:'#f6eb61', stadium:'Anfield', budget:92, roster:'Alisson Becker|GK|89|32,Caoimhin Kelleher|GK|81|25,Virgil van Dijk|DEF|89|33,Trent Alexander-Arnold|DEF|87|26,Ibrahima Konate|DEF|85|25,Andrew Robertson|DEF|85|30,Joe Gomez|DEF|80|27,Kostas Tsimikas|DEF|79|28,Alexis Mac Allister|MID|87|25,Dominik Szoboszlai|MID|84|24,Ryan Gravenberch|MID|85|22,Curtis Jones|MID|81|23,Wataru Endo|MID|80|31,Harvey Elliott|MID|81|21,Mohamed Salah|FWD|89|32,Luis Diaz|FWD|85|27,Cody Gakpo|FWD|84|25,Darwin Nunez|FWD|83|25' },
+  { id:'che', name:'Chelsea', c1:'#034694', c2:'#ffffff', stadium:'Stamford Bridge', budget:100, roster:'Robert Sanchez|GK|81|26,Filip Jorgensen|GK|79|22,Levi Colwill|DEF|83|21,Reece James|DEF|84|24,Marc Cucurella|DEF|83|26,Wesley Fofana|DEF|82|23,Malo Gusto|DEF|82|21,Tosin Adarabioyo|DEF|80|27,Cole Palmer|MID|88|22,Moises Caicedo|MID|85|23,Enzo Fernandez|MID|84|23,Romeo Lavia|MID|80|20,Kiernan Dewsbury-Hall|MID|79|26,Christopher Nkunku|FWD|84|26,Nicolas Jackson|FWD|83|23,Pedro Neto|FWD|83|24,Jadon Sancho|FWD|82|24,Noni Madueke|FWD|81|22' },
+  { id:'mun', name:'Manchester United', c1:'#da291c', c2:'#fbe122', stadium:'Old Trafford', budget:90, roster:'Andre Onana|GK|84|28,Altay Bayindir|GK|77|26,Lisandro Martinez|DEF|85|26,Matthijs de Ligt|DEF|84|25,Noussair Mazraoui|DEF|83|26,Diogo Dalot|DEF|82|25,Leny Yoro|DEF|80|18,Luke Shaw|DEF|81|29,Bruno Fernandes|MID|87|30,Kobbie Mainoo|MID|82|19,Manuel Ugarte|MID|83|23,Casemiro|MID|82|32,Mason Mount|MID|80|25,Christian Eriksen|MID|79|32,Marcus Rashford|FWD|83|27,Alejandro Garnacho|FWD|82|20,Amad Diallo|FWD|82|22,Rasmus Hojlund|FWD|81|21' },
+  { id:'tot', name:'Tottenham Hotspur', c1:'#132257', c2:'#ffffff', stadium:'Tottenham Hotspur Stadium', budget:85, roster:'Guglielmo Vicario|GK|84|28,Fraser Forster|GK|76|36,Cristian Romero|DEF|86|26,Micky van de Ven|DEF|85|23,Pedro Porro|DEF|84|25,Destiny Udogie|DEF|83|21,Radu Dragusin|DEF|79|22,Ben Davies|DEF|78|31,James Maddison|MID|85|27,Dejan Kulusevski|MID|85|24,Rodrigo Bentancur|MID|83|27,Yves Bissouma|MID|81|28,Pape Matar Sarr|MID|81|22,Archie Gray|MID|77|18,Son Heung-min|FWD|87|32,Dominic Solanke|FWD|83|27,Brennan Johnson|FWD|81|23,Timo Werner|FWD|79|28' },
+  { id:'new', name:'Newcastle United', c1:'#241f20', c2:'#ffffff', stadium:'St James Park', budget:88, roster:'Nick Pope|GK|84|32,Martin Dubravka|GK|78|35,Sven Botman|DEF|84|24,Fabian Schar|DEF|83|32,Kieran Trippier|DEF|83|34,Tino Livramento|DEF|81|21,Dan Burn|DEF|80|32,Lewis Hall|DEF|79|20,Bruno Guimaraes|MID|86|26,Sandro Tonali|MID|85|24,Joelinton|MID|83|28,Joe Willock|MID|79|25,Sean Longstaff|MID|78|27,Lewis Miley|MID|75|18,Alexander Isak|FWD|87|25,Anthony Gordon|FWD|84|23,Harvey Barnes|FWD|81|26,Callum Wilson|FWD|80|32' },
+  { id:'avl', name:'Aston Villa', c1:'#670e36', c2:'#95bfe5', stadium:'Villa Park', budget:80, roster:'Emiliano Martinez|GK|87|32,Robin Olsen|GK|76|34,Pau Torres|DEF|84|27,Ezri Konsa|DEF|83|27,Lucas Digne|DEF|81|31,Matty Cash|DEF|80|27,Diego Carlos|DEF|80|31,Ian Maatsen|DEF|80|22,Youri Tielemans|MID|84|27,Amadou Onana|MID|83|23,John McGinn|MID|82|30,Morgan Rogers|MID|82|22,Boubacar Kamara|MID|82|24,Ross Barkley|MID|79|30,Ollie Watkins|FWD|85|28,Leon Bailey|FWD|82|27,Jhon Duran|FWD|81|20,Jacob Ramsey|FWD|80|23' },
+  { id:'bha', name:'Brighton & Hove Albion', c1:'#0057b8', c2:'#ffffff', stadium:'Amex Stadium', budget:68, roster:'Bart Verbruggen|GK|81|22,Jason Steele|GK|76|34,Lewis Dunk|DEF|82|32,Jan Paul van Hecke|DEF|81|24,Pervis Estupinan|DEF|81|26,Ferdi Kadioglu|DEF|81|25,Joel Veltman|DEF|79|32,Igor Julio|DEF|78|26,Carlos Baleba|MID|81|20,Mats Wieffer|MID|80|24,Matt O\'Riley|MID|80|23,Yasin Ayari|MID|77|21,Jack Hinshelwood|MID|77|19,Kaoru Mitoma|FWD|83|27,Joao Pedro|FWD|82|23,Danny Welbeck|FWD|80|33,Georginio Rutter|FWD|80|22,Yankuba Minteh|FWD|79|20' },
+  { id:'whu', name:'West Ham United', c1:'#7a263a', c2:'#1bb1e7', stadium:'London Stadium', budget:70, roster:'Alphonse Areola|GK|81|31,Lukasz Fabianski|GK|77|39,Jean-Clair Todibo|DEF|82|24,Max Kilman|DEF|81|27,Emerson Palmieri|DEF|80|30,Aaron Wan-Bissaka|DEF|80|26,Konstantinos Mavropanos|DEF|78|26,Vladimir Coufal|DEF|77|32,Lucas Paqueta|MID|84|27,Mohammed Kudus|MID|84|24,Edson Alvarez|MID|82|27,Tomas Soucek|MID|81|29,Guido Rodriguez|MID|80|30,Carlos Soler|MID|80|27,Jarrod Bowen|FWD|84|27,Crysencio Summerville|FWD|80|22,Niclas Fullkrug|FWD|81|31,Michail Antonio|FWD|78|34' },
+  { id:'cry', name:'Crystal Palace', c1:'#1b458f', c2:'#c4122e', stadium:'Selhurst Park', budget:58, roster:'Dean Henderson|GK|81|27,Matt Turner|GK|76|30,Marc Guehi|DEF|84|24,Maxence Lacroix|DEF|81|24,Daniel Munoz|DEF|81|28,Tyrick Mitchell|DEF|80|25,Trevoh Chalobah|DEF|79|25,Chris Richards|DEF|78|24,Adam Wharton|MID|81|20,Jefferson Lerma|MID|80|30,Daichi Kamada|MID|80|28,Cheick Doucoure|MID|79|24,Will Hughes|MID|77|29,Eberechi Eze|FWD|84|26,Jean-Philippe Mateta|FWD|82|27,Ismaila Sarr|FWD|80|26,Eddie Nketiah|FWD|79|25,Odsonne Edouard|FWD|77|26' },
+  { id:'ful', name:'Fulham', c1:'#111111', c2:'#ffffff', stadium:'Craven Cottage', budget:56, roster:'Bernd Leno|GK|83|32,Steven Benda|GK|74|26,Joachim Andersen|DEF|82|28,Antonee Robinson|DEF|83|27,Calvin Bassey|DEF|80|24,Kenny Tete|DEF|79|29,Issa Diop|DEF|78|27,Timothy Castagne|DEF|78|28,Andreas Pereira|MID|81|28,Emile Smith Rowe|MID|81|24,Sander Berge|MID|80|26,Sasa Lukic|MID|78|28,Harrison Reed|MID|77|29,Alex Iwobi|FWD|81|28,Raul Jimenez|FWD|80|33,Rodrigo Muniz|FWD|79|23,Adama Traore|FWD|79|28,Reiss Nelson|FWD|78|24' },
+  { id:'bre', name:'Brentford', c1:'#e30613', c2:'#ffffff', stadium:'Gtech Community Stadium', budget:52, roster:'Mark Flekken|GK|80|31,Hakon Valdimarsson|GK|74|23,Nathan Collins|DEF|81|23,Ethan Pinnock|DEF|80|31,Sepp van den Berg|DEF|79|22,Kristoffer Ajer|DEF|79|26,Rico Henry|DEF|79|27,Aaron Hickey|DEF|78|22,Christian Norgaard|MID|81|30,Vitaly Janelt|MID|80|26,Mikkel Damsgaard|MID|80|24,Mathias Jensen|MID|79|28,Fabio Carvalho|MID|78|22,Bryan Mbeumo|FWD|84|25,Yoane Wissa|FWD|82|28,Kevin Schade|FWD|79|22,Igor Thiago|FWD|78|23,Keane Lewis-Potter|FWD|77|23' },
+  { id:'bou', name:'Bournemouth', c1:'#da291c', c2:'#111111', stadium:'Vitality Stadium', budget:54, roster:'Kepa Arrizabalaga|GK|81|30,Mark Travers|GK|75|25,Illia Zabarnyi|DEF|82|22,Milos Kerkez|DEF|81|20,Marcos Senesi|DEF|80|27,Julian Araujo|DEF|77|23,Adam Smith|DEF|76|33,Dean Huijsen|DEF|78|19,Ryan Christie|MID|80|29,Lewis Cook|MID|80|27,Tyler Adams|MID|79|25,Alex Scott|MID|78|21,Philip Billing|MID|78|28,Antoine Semenyo|FWD|82|24,Evanilson|FWD|81|25,Justin Kluivert|FWD|80|25,Marcus Tavernier|FWD|79|25,Dango Ouattara|FWD|78|22' },
+  { id:'eve', name:'Everton', c1:'#003399', c2:'#ffffff', stadium:'Goodison Park', budget:48, roster:'Jordan Pickford|GK|84|30,Joao Virginia|GK|73|25,Jarrad Branthwaite|DEF|83|22,James Tarkowski|DEF|81|31,Vitalii Mykolenko|DEF|79|25,Ashley Young|DEF|76|39,Michael Keane|DEF|77|31,Jake O\'Brien|DEF|76|23,Abdoulaye Doucoure|MID|80|31,Idrissa Gueye|MID|79|35,Orel Mangala|MID|79|26,James Garner|MID|78|23,Tim Iroegbunam|MID|75|21,Dwight McNeil|FWD|81|24,Iliman Ndiaye|FWD|81|24,Dominic Calvert-Lewin|FWD|79|27,Jack Harrison|FWD|78|27,Beto|FWD|77|26' },
+  { id:'nfo', name:'Nottingham Forest', c1:'#dd0000', c2:'#ffffff', stadium:'City Ground', budget:55, roster:'Matz Sels|GK|81|32,Carlos Miguel|GK|76|26,Murillo|DEF|83|22,Nikola Milenkovic|DEF|82|27,Ola Aina|DEF|80|28,Neco Williams|DEF|78|23,Willy Boly|DEF|77|33,Alex Moreno|DEF|79|31,Morgan Gibbs-White|MID|83|24,Elliot Anderson|MID|80|21,Ibrahim Sangare|MID|80|26,Ryan Yates|MID|79|26,Nicolas Dominguez|MID|79|26,Chris Wood|FWD|82|32,Callum Hudson-Odoi|FWD|81|23,Anthony Elanga|FWD|81|22,Taiwo Awoniyi|FWD|79|27,Jota Silva|FWD|78|25' },
+  { id:'wol', name:'Wolverhampton', c1:'#fdb913', c2:'#231f20', stadium:'Molineux Stadium', budget:50, roster:'Jose Sa|GK|81|31,Sam Johnstone|GK|78|31,Rayan Ait-Nouri|DEF|82|23,Nelson Semedo|DEF|80|30,Toti Gomes|DEF|79|25,Craig Dawson|DEF|77|34,Santiago Bueno|DEF|77|25,Matt Doherty|DEF|76|32,Joao Gomes|MID|82|23,Mario Lemina|MID|81|31,Andre|MID|81|23,Jean-Ricner Bellegarde|MID|78|26,Tommy Doyle|MID|77|23,Matheus Cunha|FWD|84|25,Jorgen Strand Larsen|FWD|81|24,Hwang Hee-chan|FWD|80|28,Pablo Sarabia|FWD|79|32,Goncalo Guedes|FWD|79|27' },
+  { id:'lei', name:'Leicester City', c1:'#003090', c2:'#fdbe11', stadium:'King Power Stadium', budget:45, roster:'Mads Hermansen|GK|80|24,Danny Ward|GK|74|31,Wout Faes|DEF|79|26,Jannik Vestergaard|DEF|78|32,James Justin|DEF|78|26,Ricardo Pereira|DEF|79|31,Victor Kristiansen|DEF|77|21,Caleb Okoli|DEF|77|23,Wilfred Ndidi|MID|80|27,Harry Winks|MID|79|28,Facundo Buonanotte|MID|79|19,Bilal El Khannouss|MID|78|20,Boubakary Soumare|MID|77|25,Jamie Vardy|FWD|80|37,Stephy Mavididi|FWD|79|26,Abdul Fatawu|FWD|79|20,Jordan Ayew|FWD|77|33,Odsonne Patson Daka|FWD|76|26' },
+  { id:'ips', name:'Ipswich Town', c1:'#3a64a3', c2:'#ffffff', stadium:'Portman Road', budget:42, roster:'Arijanet Muric|GK|78|25,Christian Walton|GK|74|28,Leif Davis|DEF|79|24,Dara O\'Shea|DEF|78|25,Jacob Greaves|DEF|78|24,Axel Tuanzebe|DEF|77|26,Ben Johnson|DEF|76|24,Cameron Burgess|DEF|75|29,Sam Morsy|MID|78|33,Kalvin Phillips|MID|78|28,Jens Cajuste|MID|78|25,Massimo Luongo|MID|74|32,Jack Taylor|MID|75|26,Liam Delap|FWD|80|21,Omari Hutchinson|FWD|79|20,Sammie Szmodics|FWD|78|29,Jack Clarke|FWD|78|23,Chiedozie Ogbene|FWD|76|27' },
+  { id:'sou', name:'Southampton', c1:'#d71920', c2:'#ffffff', stadium:'St Mary\'s Stadium', budget:42, roster:'Aaron Ramsdale|GK|82|26,Alex McCarthy|GK|75|34,Taylor Harwood-Bellis|DEF|78|22,Jan Bednarek|DEF|78|28,Kyle Walker-Peters|DEF|79|27, Yukinari Sugawara|DEF|78|24,Jack Stephens|DEF|76|30,Charlie Taylor|DEF|75|31,Mateus Fernandes|MID|78|20,Flynn Downes|MID|78|25,Joe Aribo|MID|77|28,Adam Lallana|MID|76|36,Lesley Ugochukwu|MID|76|20,Tyler Dibling|FWD|78|18,Cameron Archer|FWD|77|22,Adam Armstrong|FWD|78|27,Ben Brereton Diaz|FWD|77|25,Paul Onuachu|FWD|77|30' }
+];
+
+const RAW_CHAMP = [
+  { id:'lee', name:'Leeds United', c1:'#ffffff', c2:'#1d428a', stadium:'Elland Road', budget:46, roster:'Illan Meslier|GK|79|24,Karl Darlow|GK|74|34,Pascal Struijk|DEF|79|25,Junior Firpo|DEF|78|28,Joe Rodon|DEF|78|27,Jayden Bogle|DEF|77|24,Ethan Ampadu|MID|80|24,Ao Tanaka|MID|78|26,Ilia Gruev|MID|77|24,Brenden Aaronson|MID|78|24,Wilfried Gnonto|FWD|80|20,Daniel James|FWD|79|26,Joel Piroe|FWD|79|25,Largie Ramazani|FWD|78|23' },
+  { id:'bur', name:'Burnley', c1:'#6c1d45', c2:'#99d6ea', stadium:'Turf Moor', budget:44, roster:'James Trafford|GK|79|22,Vaclav Hladky|GK|74|33,Maxime Esteve|DEF|79|22,Connor Roberts|DEF|77|29,Joe Worrall|DEF|77|27,Bashir Humphreys|DEF|76|21,Josh Cullen|MID|79|28,Josh Brownhill|MID|79|28,Hannibal Mejbri|MID|76|21,Luca Koleosho|FWD|79|20,Zian Flemming|FWD|78|26,Lyle Foster|FWD|77|24,Jaidon Anthony|FWD|77|24,Marcus Edwards|FWD|79|25' },
+  { id:'sun', name:'Sunderland', c1:'#eb172b', c2:'#ffffff', stadium:'Stadium of Light', budget:42, roster:'Anthony Patterson|GK|77|24,Simon Moore|GK|72|34,Daniel Ballard|DEF|78|25,Luke O\'Nien|DEF|76|29,Trai Hume|DEF|77|22,Dennis Cirkin|DEF|77|22,Jobe Bellingham|MID|79|19,Chris Rigg|MID|76|17,Dan Neil|MID|78|22,Alan Browne|MID|76|29,Jack Clarke|FWD|79|23,Patrick Roberts|FWD|77|27,Wilson Isidor|FWD|77|24,Romaine Mundle|FWD|76|21' },
+  { id:'shu', name:'Sheffield United', c1:'#ee2737', c2:'#111111', stadium:'Bramall Lane', budget:43, roster:'Michael Cooper|GK|78|25,Adam Davies|GK|73|32,Anel Ahmedhodzic|DEF|79|25,Harry Souttar|DEF|78|26,Harrison Burrows|DEF|77|22,Alfie Gilchrist|DEF|76|20,Gustavo Hamer|MID|81|27,Vinicius Souza|MID|80|25,Ollie Arblaster|MID|77|20,Callum O\'Hare|MID|78|26,Kieffer Moore|FWD|77|32,Jesurun Rak-Sakyi|FWD|77|22,Tyrese Campbell|FWD|76|24,Rhian Brewster|FWD|74|24' }
+];
+
+const UCL_GIANTS = [
+  { name:'Real Madrid', ovr:90, stars:['Kylian Mbappe','Vinicius Junior','Jude Bellingham','Federico Valverde'] },
+  { name:'Barcelona', ovr:88, stars:['Lamine Yamal','Robert Lewandowski','Pedri','Raphinha'] },
+  { name:'Bayern Munich', ovr:88, stars:['Harry Kane','Jamal Musiala','Michael Olise','Joshua Kimmich'] },
+  { name:'Paris Saint-Germain', ovr:86, stars:['Ousmane Dembele','Bradley Barcola','Vitinha','Achraf Hakimi'] },
+  { name:'Inter Milan', ovr:87, stars:['Lautaro Martinez','Nicolo Barella','Marcus Thuram','Alessandro Bastoni'] },
+  { name:'Bayer Leverkusen', ovr:86, stars:['Florian Wirtz','Victor Boniface','Granit Xhaka','Alejandro Grimaldo'] },
+  { name:'Atletico Madrid', ovr:85, stars:['Julian Alvarez','Antoine Griezmann','Rodrigo De Paul','Jan Oblak'] },
+  { name:'AC Milan', ovr:85, stars:['Rafael Leao','Christian Pulisic','Tijjani Reijnders','Theo Hernandez'] }
+];
+
+const TRANSFER_STARS = [
+  'Victor Osimhen|FWD|87|25|Napoli','Viktor Gyokeres|FWD|86|26|Sporting CP','Nico Williams|FWD|85|22|Athletic Bilbao',
+  'Florian Wirtz|MID|88|21|Leverkusen','Jamal Musiala|MID|88|21|Bayern','Xavi Simons|MID|84|21|RB Leipzig',
+  'Benjamin Sesko|FWD|82|21|RB Leipzig','Khvicha Kvaratskhelia|FWD|86|23|Napoli','Ademola Lookman|FWD|85|27|Atalanta',
+  'Joao Neves|MID|84|20|PSG','Eduardo Camavinga|MID|85|21|Real Madrid','Federico Valverde|MID|88|26|Real Madrid',
+  'Alessandro Bastoni|DEF|87|25|Inter','Ronald Araujo|DEF|85|25|Barcelona','Theo Hernandez|DEF|86|27|AC Milan',
+  'Achraf Hakimi|DEF|86|25|PSG','Antonio Silva|DEF|81|20|Benfica','Goncalo Inacio|DEF|82|23|Sporting CP',
+  'Mike Maignan|GK|87|29|AC Milan','Diogo Costa|GK|84|25|FC Porto','Giorgi Mamardashvili|GK|84|24|Valencia',
+  'Martin Zubimendi|MID|84|25|Real Sociedad','tijjani Reijnders|MID|84|26|AC Milan','Omar Marmoush|FWD|84|25|Frankfurt',
+  'Jonathan David|FWD|83|24|Lille','Jeremie Frimpong|DEF|85|23|Leverkusen',' Castello Lukeba|DEF|81|21|RB Leipzig'
+];
+
+const REAL_YOUTH_POOL = [
+  'Max Dowman|MID|16|93','Chido Obi-Martin|FWD|17|91','Rio Ngumoha|FWD|16|92','Mikey Moore|FWD|17|90',
+  'Trey Nyoni|MID|17|89','Shea Lacey|FWD|17|89','Harry Amass|DEF|17|88','Josh Acheampong|DEF|18|88',
+  'Myles Lewis-Skelly|MID|18|90','Kiano Dyer|MID|17|87','Jayden Danns|FWD|18|87','Stephen Mfuni|DEF|16|88',
+  'Divine Mukasa|MID|17|89','Shim Mheuka|FWD|17|88','Jack Porter|GK|16|87','finlay Herrick|GK|18|86'
+];
+
+const FORMATIONS = {
+  '4-4-2': { name:'4-4-2 Cổ điển', slots:[
+    {pos:'GK',x:50,y:88},
+    {pos:'DEF',x:16,y:68},{pos:'DEF',x:38,y:71},{pos:'DEF',x:62,y:71},{pos:'DEF',x:84,y:68},
+    {pos:'MID',x:16,y:44},{pos:'MID',x:38,y:47},{pos:'MID',x:62,y:47},{pos:'MID',x:84,y:44},
+    {pos:'FWD',x:36,y:20},{pos:'FWD',x:64,y:20}
+  ]},
+  '4-3-3': { name:'4-3-3 Tấn công', slots:[
+    {pos:'GK',x:50,y:88},
+    {pos:'DEF',x:15,y:68},{pos:'DEF',x:38,y:72},{pos:'DEF',x:62,y:72},{pos:'DEF',x:85,y:68},
+    {pos:'MID',x:28,y:47},{pos:'MID',x:50,y:52},{pos:'MID',x:72,y:47},
+    {pos:'FWD',x:20,y:22},{pos:'FWD',x:50,y:17},{pos:'FWD',x:80,y:22}
+  ]},
+  '3-5-2': { name:'3-5-2 Kiểm soát', slots:[
+    {pos:'GK',x:50,y:88},
+    {pos:'DEF',x:26,y:71},{pos:'DEF',x:50,y:73},{pos:'DEF',x:74,y:71},
+    {pos:'MID',x:14,y:45},{pos:'MID',x:34,y:49},{pos:'MID',x:50,y:41},{pos:'MID',x:66,y:49},{pos:'MID',x:86,y:45},
+    {pos:'FWD',x:37,y:19},{pos:'FWD',x:63,y:19}
+  ]},
+  '4-2-3-1': { name:'4-2-3-1 Hiện đại', slots:[
+    {pos:'GK',x:50,y:88},
+    {pos:'DEF',x:15,y:70},{pos:'DEF',x:38,y:73},{pos:'DEF',x:62,y:73},{pos:'DEF',x:85,y:70},
+    {pos:'MID',x:37,y:54},{pos:'MID',x:63,y:54},{pos:'MID',x:20,y:34},{pos:'MID',x:50,y:32},{pos:'MID',x:80,y:34},
+    {pos:'FWD',x:50,y:15}
+  ]}
+};
+
+const STYLES = {
+  attack: { id:'attack', name:'🔥 Tấn công tổng lực', att:1.09, mid:1.01, def:0.92, drain:7 },
+  control:{ id:'control', name:'🎯 Kiểm soát bóng', att:1.02, mid:1.08, def:1.00, drain:5 },
+  counter:{ id:'counter', name:'🛡️ Phòng ngự phản công', att:0.98, mid:0.98, def:1.09, drain:4 }
+};
+
+/* =========================================================================
+   3. KHỞI TẠO DỮ LIỆU CẦU THỦ, ĐỘI BÓNG & LỊCH THI ĐẤU
+   ========================================================================= */
+let uidCounter = 1;
+function uid() { return 'p_' + (uidCounter++) + '_' + Math.random().toString(36).slice(2,6); }
+
+function calcValue(ovr, age) {
+  let base = Math.pow(Math.max(1, ovr - 60), 2.15) * 0.045;
+  if (age <= 22) base *= 1.3; else if (age >= 31) base *= 0.65;
+  return Math.max(1.5, +base.toFixed(1));
+}
+function calcWage(ovr) { return Math.max(0.02, +((ovr - 62) * 0.012).toFixed(2)); } // £M / vòng
+
+function parsePlayer(str, clubOrigin = '') {
+  const parts = str.split('|');
+  const name = parts[0].trim(), pos = parts[1].trim(), ovr = +parts[2], age = +parts[3];
+  const pot = Math.min(96, ovr + (age <= 20 ? 9 : age <= 24 ? 5 : age <= 27 ? 2 : 0));
+  return {
+    id: uid(), name, pos, ovr, pot, age, origin: parts[4] || clubOrigin,
+    value: calcValue(ovr, age), wage: calcWage(ovr),
+    fitness: 100, morale: 85, goals: 0, assists: 0, yellow: 0, suspended: 0, injured: 0, contract: 3, isLoan: false
+  };
+}
+
+function shieldSVG(c1, c2, size = 34) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 40 40"><path d="M5 6 L20 2 L35 6 L35 20 C35 30 20 38 20 38 C20 38 5 30 5 20 Z" fill="${c1}" stroke="${c2}" stroke-width="2.5"/><path d="M20 4 L33 7.5 L33 20 C33 28 20 35.5 20 35.5 Z" fill="${c2}" fill-opacity="0.22"/></svg>`;
+}
+
+function generateRoundRobin(clubIds) {
+  const list = [...clubIds];
+  const n = list.length;
+  const firstHalf = [];
+  for (let r = 0; r < n - 1; r++) {
+    const matches = [];
+    for (let i = 0; i < n / 2; i++) {
+      const h = list[i], a = list[n - 1 - i];
+      matches.push(r % 2 === 0 ? { home: h, away: a, played: false } : { home: a, away: h, played: false });
+    }
+    firstHalf.push(matches);
+    list.splice(1, 0, list.pop());
+  }
+  const secondHalf = firstHalf.map(r => r.map(m => ({ home: m.away, away: m.home, played: false })));
+  return [...firstHalf, ...secondHalf];
+}
+
+let S = null; // Trạng thái toàn cục
+let currentTab = 'overview';
+let selectedSetupClub = 'ars';
+let swapSelectedId = null;
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.style.display = 'block';
+  clearTimeout(el._t); el._t = setTimeout(() => el.style.display = 'none', 2600);
+}
+
+function saveGame() { if (S) SafeStore.set(SAVE_KEY, JSON.stringify(S)); }
+
+/* =========================================================================
+   4. MÀN HÌNH CHỌN ĐỘI & KHỞI TẠO SỰ NGHIỆP MỚI
+   ========================================================================= */
+function renderSetupScreen() {
+  document.getElementById('setup-screen').style.display = 'block';
+  document.getElementById('main-app').style.display = 'none';
+  const grid = document.getElementById('club-grid');
+  grid.innerHTML = RAW_EPL.map(c => {
+    const pls = c.roster.split(',').map(s => +s.split('|')[2]);
+    const avg = Math.round(pls.slice(0,11).reduce((a,b)=>a+b,0)/11);
+    return `<div class="club-pick-card ${c.id === selectedSetupClub ? 'active' : ''}" onclick="selectSetupClub('${c.id}')">
+      <div style="display:flex;align-items:center;gap:8px;">
+        ${shieldSVG(c.c1, c.c2, 30)}
+        <div>
+          <div style="font-weight:800;font-size:12.5px;">${c.name}</div>
+          <div style="font-size:10.5px;color:var(--muted);">OVR ${avg} • £${c.budget}M</div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const cur = RAW_EPL.find(c => c.id === selectedSetupClub);
+  document.getElementById('inp-clubname').value = cur.name;
+  const parsed = cur.roster.split(',').map(x => parsePlayer(x));
+  const avgOvr = Math.round(parsed.slice(0,11).reduce((a,b)=>a+b.ovr,0)/11);
+  document.getElementById('setup-ovr-preview').textContent = `Sân: ${cur.stadium} | Sức mạnh: ${avgOvr} | Ngân sách: £${cur.budget}M`;
+  document.getElementById('setup-squad-preview').innerHTML = parsed.map(p =>
+    `<span class="badge pos-${p.pos}">${p.pos} • ${p.name} (${p.ovr})</span>`
+  ).join('');
+}
+
+function selectSetupClub(id) { selectedSetupClub = id; renderSetupScreen(); }
+
+function buildMarket() {
+  return TRANSFER_STARS.slice().sort(()=>Math.random()-0.5).slice(0, 14).map(s => parsePlayer(s));
+}
+function buildYouth(academyLv = 1) {
+  return REAL_YOUTH_POOL.slice().sort(()=>Math.random()-0.5).slice(0, 3).map(s => {
+    const [name, pos, age, pot] = s.split('|');
+    const ovr = 60 + academyLv * 2 + Math.floor(Math.random() * 6);
+    return {
+      id: uid(), name: name.trim(), pos, age: +age, ovr, pot: Math.min(96, +pot + (academyLv > 3 ? 2 : 0)),
+      value: calcValue(ovr, +age), wage: 0.02, fitness: 100, morale: 90,
+      goals:0, assists:0, yellow:0, suspended:0, injured:0, contract:4, isLoan:false
+    };
+  });
+}
+
+function initCupsForSeason(clubs, myId, playUCL = true) {
+  const others = clubs.filter(c => c.id !== myId).sort(() => Math.random() - 0.5);
+  return {
+    cs: { name:'Community Shield', round:0, done:false, won:false, opp:{ name: others[0].name, ovr: others[0].baseOvr, c1:others[0].c1, c2:others[0].c2 }, prize:8 },
+    usc:{ name:'Siêu Cúp Châu Âu', round:0, done:false, won:false, opp:{ name:'Atalanta', ovr:84, c1:'#1e3a8a', c2:'#111111' }, prize:14 },
+    carabao: { name:'Carabao Cup', step:0, rounds:['Tứ kết','Bán kết','Chung kết Wembley'], done:false, won:false, opps:[others[1], others[2], others[3]].map(o=>({name:o.name,ovr:o.baseOvr,c1:o.c1,c2:o.c2})), prize:15 },
+    fa: { name:'Cúp FA', step:0, rounds:['Vòng 16 đội','Tứ kết','Bán kết','Chung kết Wembley'], done:false, won:false, opps:[others[4], others[5], others[6], others[7]].map(o=>({name:o.name,ovr:o.baseOvr,c1:o.c1,c2:o.c2})), prize:25 },
+    ucl: { name:'UEFA Champions League', enabled:playUCL, step:0, rounds:['Vòng 1/8','Tứ kết','Bán kết','Chung kết Châu Âu'], done:!playUCL, won:false, opps:UCL_GIANTS.slice().sort(()=>Math.random()-0.5).slice(0,4).map(g=>({name:g.name,ovr:g.ovr,c1:'#1d4ed8',c2:'#fbbf24',stars:g.stars})), prize:55 },
+    cwc: { name:'FIFA Club World Cup', step:0, rounds:['Bán kết Thế giới','Chung kết Thế giới'], done:false, won:false, opps:[{name:'Flamengo',ovr:82,c1:'#dc2626',c2:'#111'},{name:'Real Madrid',ovr:90,c1:'#fff',c2:'#fbbf24'}], prize:40 }
+  };
+}
+
+function startNewCareer() {
+  const manager = document.getElementById('inp-manager').value.trim() || 'HLV Trưởng';
+  const customName = document.getElementById('inp-clubname').value.trim();
+  const spKey = document.getElementById('inp-sponsor').value;
+  const spMap = {
+    safe: { name:'Standard Chartered', upfront:25, bonus:0, target:20 },
+    top4: { name:'Emirates Pro', upfront:12, bonus:35, target:4 },
+    champ:{ name:'Etihad Gold', upfront:5, bonus:65, target:1 }
+  };
+  const sp = spMap[spKey];
+
+  const clubs = RAW_EPL.map(c => {
+    const players = c.roster.split(',').map(s => parsePlayer(s, c.name));
+    const baseOvr = Math.round(players.slice(0,11).reduce((a,b)=>a+b.ovr,0)/11);
+    return {
+      id: c.id, name: c.id === selectedSetupClub && customName ? customName : c.name,
+      c1: c.c1, c2: c.c2, stadium: c.stadium, budget: c.budget, baseOvr, players,
+      pts:0, p:0, w:0, d:0, l:0, gf:0, ga:0, form:[]
+    };
+  });
+
+  const champPool = RAW_CHAMP.map(c => {
+    const players = c.roster.split(',').map(s => parsePlayer(s, c.name));
+    const baseOvr = Math.round(players.slice(0,11).reduce((a,b)=>a+b.ovr,0)/11);
+    return { id:c.id, name:c.name, c1:c.c1, c2:c.c2, stadium:c.stadium, budget:c.budget, baseOvr, players, pts:0,p:0,w:0,d:0,l:0,gf:0,ga:0,form:[] };
+  });
+
+  const myClub = clubs.find(c => c.id === selectedSetupClub);
+  S = {
+    manager, season: 1, round: 1, myClubId: selectedSetupClub,
+    budget: +(myClub.budget + sp.upfront).toFixed(1),
+    sponsor: sp, boardConfidence: 80, prepMode: 'train',
+    formation: '4-3-3', style: 'control',
+    lineupIds: [], captainId: null, pkId: null,
+    facilities: { stadium: 1, training: 1, medical: 1, academy: 1 },
+    clubs, champPool,
+    fixtures: generateRoundRobin(clubs.map(c => c.id)),
+    cups: initCupsForSeason(clubs, selectedSetupClub, true),
+    pendingCupQueue: ['cs', 'usc'], // Đấu Siêu cúp đầu mùa
+    market: buildMarket(),
+    youth: buildYouth(1),
+    trophies: { epl:0, fa:0, carabao:0, ucl:0, cs:0, usc:0, cwc:0 },
+    hallOfFame: [],
+    lastMatchStats: null,
+    sound: true, varEnabled: true
+  };
+
+  autoPickLineup(true);
+  S.captainId = S.lineupIds[2] || S.lineupIds[0];
+  S.pkId = S.lineupIds[9] || S.lineupIds[0];
+  saveGame();
+  launchApp();
+  toast(`Chào mừng ${manager} đến với ${myClub.name}! (+£${sp.upfront}M tài trợ)`);
+}
+
+/* =========================================================================
+   5. TÍNH TOÁN SỨC MẠNH, ĐỘI HÌNH & LỊCH ĐẤU KẾ TIẾP
+   ========================================================================= */
+function myClub() { return S.clubs.find(c => c.id === S.myClubId); }
+function getClub(id) { return S.clubs.find(c => c.id === id); }
+
+function ensureValidLineup() {
+  const sq = myClub().players;
+  const avail = sq.filter(p => p.injured <= 0 && p.suspended <= 0);
+  S.lineupIds = S.lineupIds.filter(id => avail.some(p => p.id === id));
+  if (S.lineupIds.length < 11) autoPickLineup(true);
+}
+
+function autoPickLineup(silent = false) {
+  const slots = FORMATIONS[S.formation].slots;
+  const avail = myClub().players.filter(p => p.injured <= 0 && p.suspended <= 0)
+    .sort((a,b) => (b.ovr * (0.7 + b.fitness/333)) - (a.ovr * (0.7 + a.fitness/333)));
+  const used = new Set();
+  const chosen = [];
+  slots.forEach(sl => {
+    let pick = avail.find(p => p.pos === sl.pos && !used.has(p.id));
+    if (!pick) pick = avail.find(p => !used.has(p.id));
+    if (!pick) pick = myClub().players.find(p => !used.has(p.id));
+    if (pick) { used.add(pick.id); chosen.push(pick.id); }
+  });
+  S.lineupIds = chosen;
+  if (!S.captainId || !S.lineupIds.includes(S.captainId)) S.captainId = S.lineupIds[0];
+  if (!S.pkId || !S.lineupIds.includes(S.pkId)) S.pkId = S.lineupIds[S.lineupIds.length - 1];
+  saveGame();
+  if (!silent) { renderView(); toast('Đã tự động xếp 11 cầu thủ mạnh & sung sức nhất!'); }
+}
+
+function getTeamRatings(clubObj, isMyTeam = false) {
+  if (!isMyTeam) {
+    const pls = clubObj.players || [];
+    if (!pls.length) return { att: clubObj.ovr||82, mid: clubObj.ovr||82, def: clubObj.ovr||82, ovr: clubObj.ovr||82 };
+    const top = pls.slice().sort((a,b)=>b.ovr-a.ovr).slice(0,11);
+    const avg = pType => {
+      const f = top.filter(x=>x.pos===pType);
+      return f.length ? Math.round(f.reduce((s,x)=>s+x.ovr,0)/f.length) : clubObj.baseOvr;
+    };
+    const att = avg('FWD'), mid = avg('MID'), def = Math.round((avg('DEF')*0.75 + avg('GK')*0.25));
+    return { att, mid, def, ovr: Math.round((att+mid+def)/3) };
+  }
+  ensureValidLineup();
+  const slots = FORMATIONS[S.formation].slots;
+  const st = STYLES[S.style];
+  let attSum=0, attN=0, midSum=0, midN=0, defSum=0, defN=0;
+  S.lineupIds.forEach((id, idx) => {
+    const p = myClub().players.find(x => x.id === id);
+    if (!p) return;
+    const slotPos = slots[idx]?.pos || p.pos;
+    const posFit = p.pos === slotPos ? 1 : 0.91;
+    const eff = p.ovr * posFit * (0.82 + (p.fitness/100)*0.18) * (0.94 + (p.morale/100)*0.08);
+    if (slotPos === 'FWD') { attSum += eff; attN++; }
+    else if (slotPos === 'MID') { midSum += eff; midN++; }
+    else { defSum += eff; defN++; }
+  });
+  const att = Math.round((attN ? attSum/attN : 75) * st.att);
+  const mid = Math.round((midN ? midSum/midN : 75) * st.mid);
+  const def = Math.round((defN ? defSum/defN : 75) * st.def);
+  return { att, mid, def, ovr: Math.round((att + mid + def) / 3) };
+}
+
+function getNextTask() {
+  // Kiểm tra hàng đợi Cúp xen kẽ
+  while (S.pendingCupQueue && S.pendingCupQueue.length > 0) {
+    const ck = S.pendingCupQueue[0];
+    const c = S.cups[ck];
+    if (!c || c.done) { S.pendingCupQueue.shift(); continue; }
+    if (ck === 'cs' || ck === 'usc') {
+      return { type:'cup', cupKey:ck, compName:c.name, roundName:'Chung kết Siêu Cúp', opp:c.opp, isKnockout:true };
+    } else {
+      const opp = c.opps[c.step];
+      return { type:'cup', cupKey:ck, compName:c.name, roundName:c.rounds[c.step], opp, isKnockout:true };
+    }
+  }
+  if (S.round > 38) return { type:'end_season' };
+  const rMatches = S.fixtures[S.round - 1];
+  const m = rMatches.find(x => x.home === S.myClubId || x.away === S.myClubId);
+  const oppId = m.home === S.myClubId ? m.away : m.home;
+  const oppClub = getClub(oppId);
+  return { type:'epl', round:S.round, isHome: m.home === S.myClubId, opp: oppClub, compName:`Ngoại Hạng Anh - Vòng ${S.round}/38`, isKnockout:false };
+}
+
+/* =========================================================================
+   6. ĐIỀU HƯỚNG & HIỂN THỊ 7 TAB QUẢN LÝ CHUYÊN SÂU
+   ========================================================================= */
+function launchApp() {
+  document.getElementById('setup-screen').style.display = 'none';
+  document.getElementById('main-app').style.display = 'block';
+  updateHeader();
+  renderView();
+}
+
+function updateHeader() {
+  const mc = myClub();
+  document.getElementById('hdr-badge').innerHTML = shieldSVG(mc.c1, mc.c2, 36);
+  document.getElementById('hdr-club').textContent = mc.name;
+  document.getElementById('hdr-sub').textContent = `${S.manager} • Mùa ${S.season} • Vòng ${Math.min(38,S.round)}/38`;
+  document.getElementById('hdr-budget').textContent = `💰 £${S.budget.toFixed(1)}M`;
+  const cf = document.getElementById('hdr-conf');
+  cf.textContent = `👔 BLĐ: ${S.boardConfidence}%`;
+  cf.style.color = S.boardConfidence < 35 ? '#f87171' : '#fbbf24';
+  document.getElementById('btn-sound').textContent = S.sound ? '🔊 Âm thanh' : '🔇 Tắt tiếng';
+}
+
+function toggleSound() { S.sound = !S.sound; saveGame(); updateHeader(); }
+
+function switchTab(tab) {
+  currentTab = tab;
+  swapSelectedId = null;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  renderView();
+}
+
+function renderView() {
+  updateHeader();
+  const box = document.getElementById('view-container');
+  if (currentTab === 'overview') renderOverview(box);
+  else if (currentTab === 'squad') renderSquad(box);
+  else if (currentTab === 'transfer') renderTransfer(box);
+  else if (currentTab === 'youth') renderYouthAndFacilities(box);
+  else if (currentTab === 'table') renderTableAndCups(box);
+  else if (currentTab === 'history') renderHistory(box);
+  else if (currentTab === 'editor') renderEditor(box);
+}
+
+/* --- TAB 1: TỔNG QUAN & CHUẨN BỊ TRƯỚC TRẬN --- */
+function renderOverview(box) {
+  const mc = myClub();
+  const task = getNextTask();
+  const myR = getTeamRatings(mc, true);
+  const wages = mc.players.reduce((s,p)=>s+(p.wage||0.04),0);
+  const ticketIncome = +(1.2 + S.facilities.stadium * 0.55).toFixed(2);
+  const unavail = mc.players.filter(p => p.injured > 0 || p.suspended > 0);
+
+  if (task.type === 'end_season') {
+    const sorted = getSortedTable();
+    const myRank = sorted.findIndex(c => c.id === S.myClubId) + 1;
+    box.innerHTML = `<div class="card" style="text-align:center;padding:28px;border-color:var(--gold);">
+      <h2 style="color:var(--gold);margin-bottom:8px;">🏁 KẾT THÚC MÙA GIẢI ${S.season}!</h2>
+      <p style="font-size:14px;margin-bottom:14px;">${mc.name} cán đích ở vị trí <b>Hạng ${myRank}/20</b> với <b>${mc.pts} điểm</b> (Nhà vô địch: <b>${sorted[0].name}</b>).</p>
+      <button class="btn-gold" style="padding:12px 24px;font-size:14px;" onclick="advanceToNextSeason()">⏭️ Tổng kết Giải thưởng, Lên/Xuống hạng & Sang Mùa ${S.season + 1}</button>
+    </div>`;
+    return;
+  }
+
+  const oppR = getTeamRatings(task.opp, false);
+  const cmpRow = (lbl, a, b) => {
+    const pct = Math.round((a / (a + b)) * 100);
+    return `<div style="margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+        <span style="color:var(--em)">${a}</span><span style="color:var(--muted)">${lbl}</span><span style="color:var(--gold)">${b}</span>
+      </div>
+      <div class="bar-bg" style="display:flex;"><div style="width:${pct}%;background:var(--em);"></div><div style="width:${100-pct}%;background:var(--gold);"></div></div>
+    </div>`;
+  };
+
+  box.innerHTML = `
+    <div class="grid g2">
+      <div class="card" style="border-color:var(--em);">
+        <div class="card-title">
+          <span>⚽ Trận Kế Tiếp: ${task.compName}</span>
+          <span class="badge" style="background:#10b98122;color:var(--em);">${task.type==='epl' ? (task.isHome?'Sân nhà':'Sân khách') : task.roundName}</span>
+        </div>
+        <div style="display:flex;justify-content:space-around;align-items:center;padding:10px 0;background:#09111f;border-radius:10px;margin-bottom:12px;">
+          <div style="text-align:center;">
+            ${shieldSVG(mc.c1, mc.c2, 44)}
+            <div style="font-weight:900;font-size:13.5px;margin-top:4px;">${mc.name}</div>
+          </div>
+          <div style="font-size:20px;font-weight:900;color:var(--gold);">VS</div>
+          <div style="text-align:center;">
+            ${shieldSVG(task.opp.c1||'#ef4444', task.opp.c2||'#fff', 44)}
+            <div style="font-weight:900;font-size:13.5px;margin-top:4px;">${task.opp.name}</div>
+          </div>
+        </div>
+        ${cmpRow('Tấn công (ATT)', myR.att, oppR.att)}
+        ${cmpRow('Tuyến giữa (MID)', myR.mid, oppR.mid)}
+        ${cmpRow('Phòng ngự (DEF)', myR.def, oppR.def)}
+        ${cmpRow('Tổng quát (OVR)', myR.ovr, oppR.ovr)}
+
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-gold" style="flex:1;padding:12px;font-size:14px;" onclick="openMatchModal()">▶️ BẮT ĐẦU TRẬN ĐẤU TRỰC TIẾP</button>
+        </div>
+      </div>
+
+      <div class="grid" style="align-content:start;">
+        <div class="card">
+          <div class="card-title"><span>🏋️ Kế hoạch Chuẩn bị Tuần này</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+            <button class="${S.prepMode==='train'?'btn':'btn-dark'}" onclick="setPrep('train')">🔥 Huấn luyện cường độ<br><span style="font-weight:400;font-size:10.5px;">+2 Chiến thuật, -4 Thể lực</span></button>
+            <button class="${S.prepMode==='rest'?'btn':'btn-dark'}" onclick="setPrep('rest')">💤 Nghỉ ngơi & Hồi phục<br><span style="font-weight:400;font-size:10.5px;">+12 Thể lực toàn đội</span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>💼 Tài chính, Phong độ & Lực lượng</span></div>
+          <div style="font-size:12px;line-height:1.75;color:#cbd5e1;">
+            <div>• Quỹ chuyển nhượng: <b style="color:var(--em)">£${S.budget.toFixed(1)}M</b> | Lương đội: <b style="color:#f87171">-£${wages.toFixed(2)}M/vòng</b></div>
+            <div>• Vé sân <b>${mc.stadium}</b> (Cấp ${S.facilities.stadium}): <b style="color:var(--gold)">+£${ticketIncome}M/trận sân nhà</b></div>
+            <div>• Nhà tài trợ: <b>${S.sponsor.name}</b> (Thưởng £${S.sponsor.bonus}M nếu Top ${S.sponsor.target})</div>
+            <div style="margin-top:4px;">• Phong độ 5 trận EPL: ${(mc.form.slice(-5).map(r => `<span class="badge" style="margin-right:3px;background:${r==='W'?'#10b981':r==='D'?'#f59e0b':'#ef4444'};color:#000;">${r}</span>`).join('')) || '<span style="color:var(--muted)">Chưa đá</span>'}</div>
+          </div>
+          <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11.5px;">
+            <b style="color:#f87171;">🚑 Vắng mặt (${unavail.length}):</b>
+            ${unavail.length ? unavail.map(p => `${p.name} (${p.injured>0 ? 'Chấn thương '+p.injured+'v' : 'Treo giò '+p.suspended+'v'})`).join(', ') : '<span style="color:var(--em)">Đầy đủ lực lượng sung sức!</span>'}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+function setPrep(m) { S.prepMode = m; saveGame(); renderView(); }
+
+/* --- TAB 2: ĐỘI HÌNH & SÂN 2D CHIẾN THUẬT --- */
+function renderSquad(box) {
+  ensureValidLineup();
+  const mc = myClub();
+  const slots = FORMATIONS[S.formation].slots;
+  const myR = getTeamRatings(mc, true);
+
+  const pitchNodes = slots.map((sl, i) => {
+    const p = mc.players.find(x => x.id === S.lineupIds[i]);
+    if (!p) return '';
+    const isSel = swapSelectedId === p.id;
+    const isCap = S.captainId === p.id ? '©️ ' : '';
+    const fitColor = p.fitness >= 75 ? '#10b981' : p.fitness >= 55 ? '#fbbf24' : '#ef4444';
+    return `<div class="p-node ${isSel ? 'selected' : ''}" style="left:${sl.x}%;top:${sl.y}%;" onclick="clickSwapPlayer('${p.id}')">
+      <div class="p-avatar" style="border-color:${p.pos===sl.pos?'#10b981':'#f59e0b'}">${p.ovr}</div>
+      <div class="p-name-tag">${isCap}${p.name.split(' ').pop()}</div>
+      <div style="width:44px;height:4px;background:#000;margin:2px auto 0;border-radius:4px;overflow:hidden;"><div style="width:${p.fitness}%;height:100%;background:${fitColor};"></div></div>
+    </div>`;
+  }).join('');
+
+  const bench = mc.players.filter(p => !S.lineupIds.includes(p.id));
+
+  box.innerHTML = `
+    <div class="card" style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select onchange="S.formation=this.value;saveGame();renderView();">
+            ${Object.keys(FORMATIONS).map(k => `<option value="${k}" ${S.formation===k?'selected':''}>Sơ đồ: ${FORMATIONS[k].name}</option>`).join('')}
+          </select>
+          <select onchange="S.style=this.value;saveGame();renderView();">
+            ${Object.values(STYLES).map(s => `<option value="${s.id}" ${S.style===s.id?'selected':''}>${s.name}</option>`).join('')}
+          </select>
+          <button class="btn-gold" onclick="autoPickLineup()">⚡ Tự chọn mạnh nhất</button>
+        </div>
+        <div style="font-size:12px;font-weight:800;">ATT <span style="color:var(--em)">${myR.att}</span> • MID <span style="color:var(--em)">${myR.mid}</span> • DEF <span style="color:var(--em)">${myR.def}</span> • OVR <span style="color:var(--gold)">${myR.ovr}</span></div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12px;align-items:center;">
+        <span>©️ Đội trưởng:
+          <select onchange="S.captainId=this.value;saveGame();toast('Đã cập nhật Đội trưởng!');renderView();">
+            ${mc.players.filter(p=>S.lineupIds.includes(p.id)).map(p=>`<option value="${p.id}" ${S.captainId===p.id?'selected':''}>${p.name} (${p.ovr})</option>`).join('')}
+          </select>
+        </span>
+        <span>🎯 Đá phạt & Pen:
+          <select onchange="S.pkId=this.value;saveGame();toast('Đã chọn người sút phạt!');">
+            ${mc.players.filter(p=>S.lineupIds.includes(p.id)).map(p=>`<option value="${p.id}" ${S.pkId===p.id?'selected':''}>${p.name} (${p.ovr})</option>`).join('')}
+          </select>
+        </span>
+        <span style="color:var(--muted);font-size:11px;">💡 Chạm 2 cầu thủ bất kỳ (trên sân hoặc dự bị) để hoán đổi vị trí!</span>
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title"><span>Sân Chiến Thuật 2D (${S.formation})</span></div>
+        <div class="pitch-2d">
+          <div class="pitch-box-top"></div><div class="pitch-line-mid"></div><div class="pitch-circle"></div><div class="pitch-box-bot"></div>
+          ${pitchNodes}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Danh sách Dự bị & Toàn đội (${mc.players.length} cầu thủ)</span></div>
+        <div style="max-height:405px;overflow-y:auto;">
+          <table>
+            <thead><tr><th>VT</th><th>Cầu thủ</th><th>OVR/POT</th><th>TL</th><th>Trạng thái</th><th>HĐ</th></tr></thead>
+            <tbody>
+              ${bench.map(p => {
+                const isSel = swapSelectedId === p.id;
+                const locked = p.injured > 0 || p.suspended > 0;
+                return `<tr style="${isSel?'background:#fbbf2433;':''};cursor:pointer;" onclick="${locked ? `toast('Cầu thủ đang chấn thương hoặc treo giò!')` : `clickSwapPlayer('${p.id}')`}">
+                  <td><span class="badge pos-${p.pos}">${p.pos}</span></td>
+                  <td><b>${p.name}</b> ${p.isLoan?'<span class="badge" style="background:#3b82f633;color:#93c5fd">Mượn</span>':''}<div style="font-size:10px;color:var(--muted)">${p.age}t • Tinh thần ${p.morale}%</div></td>
+                  <td><b style="color:var(--gold)">${p.ovr}</b>/<span style="color:var(--em)">${p.pot}</span></td>
+                  <td>${p.fitness}%</td>
+                  <td style="font-size:11px;">${p.injured>0?`<span style="color:#f87171">🚑 ${p.injured}v</span>`:p.suspended>0?`<span style="color:#f87171">🟥 Treo giò</span>`:`🟨 ${p.yellow}/5`}</td>
+                  <td><button class="btn-dark" style="padding:3px 6px;font-size:10px;" onclick="event.stopPropagation();renewContract('${p.id}')">${p.contract}n (+Gia hạn)</button></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function clickSwapPlayer(id) {
+  if (!swapSelectedId) { swapSelectedId = id; renderView(); return; }
+  if (swapSelectedId === id) { swapSelectedId = null; renderView(); return; }
+  const idxA = S.lineupIds.indexOf(swapSelectedId);
+  const idxB = S.lineupIds.indexOf(id);
+  if (idxA !== -1 && idxB !== -1) {
+    [S.lineupIds[idxA], S.lineupIds[idxB]] = [S.lineupIds[idxB], S.lineupIds[idxA]];
+  } else if (idxA !== -1 && idxB === -1) {
+    S.lineupIds[idxA] = id;
+  } else if (idxA === -1 && idxB !== -1) {
+    S.lineupIds[idxB] = swapSelectedId;
+  }
+  swapSelectedId = null;
+  saveGame(); renderView();
+}
+
+function renewContract(pid) {
+  const p = myClub().players.find(x => x.id === pid);
+  if (!p) return;
+  const fee = +(p.value * 0.08).toFixed(1);
+  if (S.budget < fee) return toast(`Cần £${fee}M phí lót tay để gia hạn!`);
+  S.budget = +(S.budget - fee).toFixed(1);
+  p.contract += 3; p.morale = Math.min(100, p.morale + 10);
+  saveGame(); renderView(); toast(`Đã gia hạn hợp đồng với ${p.name} (+3 năm, -£${fee}M)!`);
+}
+
+/* --- TAB 3: THỊ TRƯỜNG CHUYỂN NHƯỢNG, ĐÀM PHÁN & HỎI MƯỢN --- */
+let tfPosFilter = 'ALL';
+function renderTransfer(box) {
+  const mc = myClub();
+  const list = S.market.filter(p => tfPosFilter === 'ALL' || p.pos === tfPosFilter);
+  box.innerHTML = `
+    <div class="card" style="margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        ${['ALL','GK','DEF','MID','FWD'].map(pos => `<button class="${tfPosFilter===pos?'btn':'btn-dark'}" onclick="tfPosFilter='${pos}';renderView();">${pos==='ALL'?'Tất cả vị trí':pos}</button>`).join('')}
+      </div>
+      <button class="btn-gold" onclick="scoutRefresh()">🔭 Tuyển trạch viên làm mới (-£2.0M)</button>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title"><span>🌍 Ngôi Sao Trên Thị Trường (${list.length})</span></div>
+        <div style="max-height:420px;overflow-y:auto;">
+          <table>
+            <thead><tr><th>VT</th><th>Cầu thủ</th><th>OVR/POT</th><th>Giá trị</th><th>Thao tác</th></tr></thead>
+            <tbody>
+              ${list.map(p => `<tr>
+                <td><span class="badge pos-${p.pos}">${p.pos}</span></td>
+                <td><b>${p.name}</b><div style="font-size:10.5px;color:var(--muted)">${p.age}t • ${p.origin||'Châu Âu'}</div></td>
+                <td><b style="color:var(--gold)">${p.ovr}</b>/<span style="color:var(--em)">${p.pot}</span></td>
+                <td style="color:var(--em);font-weight:700;">£${p.value}M</td>
+                <td><button class="btn" style="padding:5px 9px;" onclick="openNegotiation('${p.id}')">🤝 Đàm phán</button></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>💼 Bán Cầu Thủ Đội Nhà (${mc.players.length})</span></div>
+        <div style="max-height:420px;overflow-y:auto;">
+          <table>
+            <thead><tr><th>VT</th><th>Cầu thủ</th><th>OVR</th><th>Giá bán (85%)</th><th>Bán</th></tr></thead>
+            <tbody>
+              ${mc.players.map(p => {
+                const sellVal = +(p.value * 0.85).toFixed(1);
+                return `<tr>
+                  <td><span class="badge pos-${p.pos}">${p.pos}</span></td>
+                  <td><b>${p.name}</b> (${p.age}t)</td>
+                  <td style="color:var(--gold);font-weight:700;">${p.ovr}</td>
+                  <td>£${sellVal}M</td>
+                  <td>${p.isLoan ? '<span style="font-size:10.5px;color:var(--muted)">Đang mượn</span>' : `<button class="btn-red" style="padding:4px 8px;font-size:11px;" onclick="sellPlayer('${p.id}')">Bán</button>`}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function scoutRefresh() {
+  if (S.budget < 2) return toast('Không đủ £2.0M phí tuyển trạch!');
+  S.budget = +(S.budget - 2).toFixed(1);
+  S.market = buildMarket();
+  saveGame(); renderView(); toast('Tuyển trạch viên đã mang về danh sách ngôi sao mới!');
+}
+
+function openNegotiation(pid) {
+  const p = S.market.find(x => x.id === pid);
+  if (!p) return;
+  const loanFee = +(p.value * 0.15).toFixed(1);
+  const gm = document.getElementById('generic-modal');
+  document.getElementById('generic-modal-body').innerHTML = `
+    <div class="card-title"><span>🤝 Bàn Đàm Phán Chuyển Nhượng: ${p.name}</span><button class="btn-dark" onclick="closeGenericModal()">✕</button></div>
+    <p style="font-size:12.5px;color:#cbd5e1;margin-bottom:12px;">Vị trí: <b>${p.pos}</b> • Tuổi: <b>${p.age}</b> • OVR: <b style="color:var(--gold)">${p.ovr}</b> (POT ${p.pot}) • CLB chủ quản định giá: <b style="color:var(--em)">£${p.value}M</b></p>
+    <div class="card" style="background:#08101d;margin-bottom:10px;">
+      <label style="font-size:12px;">Đề nghị mức giá mua đứt (£M) — Ngân sách hiện có: <b>£${S.budget.toFixed(1)}M</b></label>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <input type="number" id="neg-offer" step="0.5" value="${+(p.value * 0.92).toFixed(1)}" style="flex:1;">
+        <button class="btn" onclick="submitTransferOffer('${p.id}', false)">💸 Gửi giá Mua đứt</button>
+      </div>
+    </div>
+    <div class="card" style="background:#08101d;display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-size:12px;">📋 <b>Hỏi mượn 1 mùa giải</b> (Phí mượn 15%: <b style="color:var(--gold)">£${loanFee}M</b>)</div>
+      <button class="btn-gold" onclick="submitTransferOffer('${p.id}', true)">✍️ Mượn ngay (£${loanFee}M)</button>
+    </div>
+  `;
+  gm.style.display = 'flex';
+}
+
+function submitTransferOffer(pid, isLoan) {
+  const idx = S.market.findIndex(x => x.id === pid);
+  if (idx === -1) return;
+  const p = S.market[idx];
+  if (isLoan) {
+    const fee = +(p.value * 0.15).toFixed(1);
+    if (S.budget < fee) return toast('Không đủ ngân sách trả phí mượn!');
+    S.budget = +(S.budget - fee).toFixed(1);
+    myClub().players.push({ ...p, isLoan: true });
+    S.market.splice(idx, 1);
+    closeGenericModal(); saveGame(); renderView();
+    return toast(`Đã mượn thành công ${p.name} trong 1 mùa giải!`);
+  }
+  const offer = parseFloat(document.getElementById('neg-offer').value) || 0;
+  if (offer > S.budget) return toast('Mức giá vượt quá ngân sách hiện tại!');
+  const ratio = offer / p.value;
+  if (ratio < 0.84 || (ratio < 0.98 && Math.random() > (ratio - 0.72) * 3.4)) {
+    return toast(`${p.origin||'CLB chủ quản'} từ chối mức giá £${offer}M! Hãy nâng giá thêm.`);
+  }
+  S.budget = +(S.budget - offer).toFixed(1);
+  myClub().players.push({ ...p, isLoan: false });
+  S.market.splice(idx, 1);
+  closeGenericModal(); saveGame(); renderView();
+  toast(`🎉 Bom tấn! Đã chiêu mộ ${p.name} với giá £${offer}M!`);
+}
+
+function sellPlayer(pid) {
+  const mc = myClub();
+  if (mc.players.length <= 14) return toast('Đội hình phải giữ tối thiểu 14 cầu thủ!');
+  const idx = mc.players.findIndex(x => x.id === pid);
+  if (idx === -1) return;
+  const p = mc.players[idx];
+  const val = +(p.value * 0.85).toFixed(1);
+  S.budget = +(S.budget + val).toFixed(1);
+  mc.players.splice(idx, 1);
+  S.lineupIds = S.lineupIds.filter(id => id !== pid);
+  ensureValidLineup(); saveGame(); renderView();
+  toast(`Đã bán ${p.name} thu về +£${val}M!`);
+}
+
+/* --- TAB 4: HỌC VIỆN ĐÀO TẠO TRẺ & CƠ SỞ VẬT CHẤT --- */
+function renderYouthAndFacilities(box) {
+  const facInfo = [
+    { key:'stadium', icon:'🏟️', name:'Sân vận động (' + myClub().stadium + ')', desc:'Tăng tiền bán vé mỗi trận sân nhà thêm +£0.55M/cấp' },
+    { key:'training', icon:'🏋️', name:'Trung tâm Huấn luyện', desc:'Tăng tốc độ phát triển OVR cầu thủ trẻ mỗi mùa' },
+    { key:'medical', icon:'🏥', name:'Trung tâm Y tế Thể thao', desc:'Giảm 18%/cấp nguy cơ chấn thương dài hạn & hồi sức nhanh' },
+    { key:'academy', icon:'🌱', name:'Học viện Đào tạo Trẻ', desc:'Tăng chỉ số khởi đầu & Tiềm năng (POT) thần đồng trẻ' }
+  ];
+
+  box.innerHTML = `
+    <div class="card" style="margin-bottom:12px;">
+      <div class="card-title"><span>🌱 Học Viện Đào Tạo Trẻ (Đôn lên Đội 1 Miễn Phí)</span></div>
+      ${S.youth.length ? `<div class="grid g3">${S.youth.map(y => `
+        <div class="card" style="background:#08101d;">
+          <div style="display:flex;justify-content:space-between;"><span class="badge pos-${y.pos}">${y.pos}</span><span style="font-size:11px;color:var(--muted)">${y.age} tuổi</span></div>
+          <div style="font-weight:900;font-size:14px;margin:6px 0;">${y.name}</div>
+          <div style="font-size:12px;margin-bottom:10px;">Hiện tại: <b style="color:var(--gold)">OVR ${y.ovr}</b> • Tiềm năng: <b style="color:var(--em)">POT ${y.pot}</b></div>
+          <button class="btn" style="width:100%;" onclick="promoteYouth('${y.id}')">⬆️ Đôn lên Đội 1</button>
+        </div>`).join('')}</div>`
+      : `<div style="font-size:12.5px;color:var(--muted);">Đã đôn hết học viên mùa này. Lứa thần đồng mới sẽ ra lò vào đầu mùa giải sau!</div>`}
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🏗️ Nâng Cấp Cơ Sở Vật Chất CLB (Tối đa Cấp 5)</span></div>
+      <div class="grid g2">
+        ${facInfo.map(f => {
+          const lv = S.facilities[f.key];
+          const cost = lv * 14;
+          return `<div class="card" style="background:#08101d;">
+            <div style="font-weight:800;font-size:13.5px;color:var(--gold);">${f.icon} ${f.name} — Cấp ${lv}/5</div>
+            <div style="font-size:11.5px;color:var(--muted);margin:6px 0 10px;">${f.desc}</div>
+            <div class="bar-bg" style="margin-bottom:10px;"><div class="bar-fill" style="width:${lv*20}%;background:var(--em);"></div></div>
+            ${lv >= 5 ? '<span style="color:var(--em);font-size:12px;font-weight:800;">✅ Đã đạt cấp tối đa</span>' : `<button class="btn-gold" onclick="upgradeFacility('${f.key}',${cost})">⬆️ Nâng lên Cấp ${lv+1} (£${cost}M)</button>`}
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function promoteYouth(yid) {
+  const idx = S.youth.findIndex(x => x.id === yid);
+  if (idx === -1) return;
+  const y = S.youth[idx];
+  myClub().players.push(y);
+  S.youth.splice(idx, 1);
+  saveGame(); renderView(); toast(`🌟 Đã đôn tài năng trẻ ${y.name} (POT ${y.pot}) lên Đội 1!`);
+}
+
+function upgradeFacility(key, cost) {
+  if (S.budget < cost) return toast(`Cần £${cost}M để nâng cấp hạng mục này!`);
+  S.budget = +(S.budget - cost).toFixed(1);
+  S.facilities[key]++;
+  saveGame(); renderView(); toast('🏗️ Nâng cấp cơ sở vật chất thành công!');
+}
+
+/* --- TAB 5: BXH NGOẠI HẠNG ANH, VUA PHÁ LƯỚI & ĐẤU TRƯỜNG ĂN 6 --- */
+function getSortedTable() {
+  return S.clubs.slice().sort((a,b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf);
+}
+
+function renderTableAndCups(box) {
+  const table = getSortedTable();
+  const allPlayers = [];
+  S.clubs.forEach(c => c.players.forEach(p => { if (p.goals > 0 || p.assists > 0) allPlayers.push({ ...p, clubName: c.name }); }));
+  const topScorers = allPlayers.slice().sort((a,b) => b.goals - a.goals || b.assists - a.assists).slice(0, 10);
+
+  const cupStatusCard = (ck) => {
+    const c = S.cups[ck];
+    let st = '';
+    if (c.won) st = '<span style="color:var(--gold);font-weight:800;">🏆 ĐÃ VÔ ĐỊCH!</span>';
+    else if (c.done) st = '<span style="color:#f87171;">❌ Đã dừng bước</span>';
+    else if (ck === 'cs' || ck === 'usc') st = `Sẵn sàng gặp <b>${c.opp.name}</b> (Thưởng £${c.prize}M)`;
+    else st = `${c.rounds[c.step]}: gặp <b>${c.opps[c.step].name}</b> (Vô địch +£${c.prize}M)`;
+    const canQueue = !c.done && !S.pendingCupQueue.includes(ck);
+    return `<div class="card" style="background:#08101d;padding:10px;">
+      <div style="font-weight:800;color:var(--em);font-size:12.5px;">${c.name}</div>
+      <div style="font-size:11.5px;margin:5px 0;">${st}</div>
+      ${canQueue ? `<button class="btn-dark" style="font-size:11px;padding:4px 8px;" onclick="queueCupMatch('${ck}')">⚽ Đẩy lên đá trận kế tiếp</button>` : ''}
+    </div>`;
+  };
+
+  box.innerHTML = `
+    <div class="card" style="margin-bottom:12px;border-color:var(--gold);">
+      <div class="card-title"><span>🏆 Tiến Độ Đấu Trường Ăn 6 Mùa ${S.season}</span><span style="font-size:11px;color:var(--muted);">Các cúp tự động diễn ra xen kẽ hoặc bạn có thể chủ động đá ngay</span></div>
+      <div class="grid g3">
+        ${['cs','carabao','fa','ucl','usc','cwc'].map(cupStatusCard).join('')}
+      </div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-title"><span>🦁 Bảng Xếp Hạng Ngoại Hạng Anh (Vòng ${Math.min(38,S.round)}/38)</span></div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>#</th><th>Câu lạc bộ</th><th>Tr</th><th>T</th><th>H</th><th>B</th><th>HS</th><th>Đ</th></tr></thead>
+            <tbody>
+              ${table.map((c, idx) => {
+                const rCls = idx < 4 ? 'ucl-row' : idx < 6 ? 'uel-row' : idx >= 17 ? 'rel-row' : '';
+                return `<tr class="${c.id===S.myClubId?'my-row':''} ${rCls}">
+                  <td>${idx+1}</td>
+                  <td style="display:flex;align-items:center;gap:6px;">${shieldSVG(c.c1,c.c2,18)} <span>${c.name}</span></td>
+                  <td>${c.p}</td><td>${c.w}</td><td>${c.d}</td><td>${c.l}</td>
+                  <td>${c.gf - c.ga > 0 ? '+'+(c.gf-c.ga) : (c.gf-c.ga)}</td>
+                  <td style="color:var(--gold);font-weight:900;">${c.pts}</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:8px;">🔵 Top 1–4: Dự Champions League • 🟡 Top 5–6: Châu Âu • 🔴 Hạng 18–20: Xuống hạng Championship</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>👟 Chiếc Giày Vàng & Kiến Tạo</span></div>
+        <table>
+          <thead><tr><th>#</th><th>Cầu thủ</th><th>CLB</th><th>Bàn</th><th>KT</th></tr></thead>
+          <tbody>
+            ${topScorers.length ? topScorers.map((p, i) => `<tr>
+              <td>${i+1}</td><td><b>${p.name}</b></td><td style="color:var(--muted)">${p.clubName}</td>
+              <td style="color:var(--gold);font-weight:900;">${p.goals}</td><td style="color:var(--em)">${p.assists}</td>
+            </tr>`).join('') : `<tr><td colspan="5" style="color:var(--muted)">Chưa có bàn thắng nào được ghi.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function queueCupMatch(ck) {
+  if (!S.pendingCupQueue.includes(ck)) S.pendingCupQueue.unshift(ck);
+  saveGame(); switchTab('overview');
+  toast('Đã xếp lịch đấu Cúp lên làm trận đấu kế tiếp!');
+}
+
+/* --- TAB 6: PHÒNG TRUYỀN THỐNG & LỊCH SỬ --- */
+function renderHistory(box) {
+  const t = S.trophies;
+  const items = [
+    ['🦁 Ngoại Hạng Anh', t.epl], ['⭐ Champions League', t.ucl], ['🏆 Cúp FA', t.fa],
+    ['🥤 Carabao Cup', t.carabao], ['🛡️ Community Shield', t.cs], ['🇪🇺 UEFA Super Cup', t.usc], ['🌍 FIFA Club WC', t.cwc]
+  ];
+  box.innerHTML = `
+    <div class="card" style="margin-bottom:12px;">
+      <div class="card-title"><span>🏛️ Tủ Cúp Danh Giá Dưới Thời ${S.manager}</span></div>
+      <div class="grid g4">
+        ${items.map(([lbl, cnt]) => `<div class="card" style="background:#08101d;text-align:center;">
+          <div style="font-size:24px;font-weight:900;color:${cnt>0?'var(--gold)':'var(--muted)'};">${cnt}</div>
+          <div style="font-size:12px;margin-top:4px;">${lbl}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>📜 Biên Niên Sử Các Mùa Giải</span></div>
+      ${S.hallOfFame.length ? `<table>
+        <thead><tr><th>Mùa</th><th>Vô địch EPL</th><th>Thứ hạng của bạn</th><th>Điểm</th><th>Vua phá lưới</th></tr></thead>
+        <tbody>${S.hallOfFame.map(h => `<tr><td>Mùa ${h.season}</td><td style="color:var(--gold);font-weight:800;">${h.champion}</td><td>Hạng ${h.myRank} (${h.club})</td><td>${h.pts}đ</td><td>${h.scorer}</td></tr>`).join('')}</tbody>
+      </table>` : `<div style="font-size:12.5px;color:var(--muted);">Hoàn thành mùa giải đầu tiên để lưu danh vào Phòng Truyền thống!</div>`}
+    </div>
+  `;
+}
+
+/* --- TAB 7: BẢNG QUẢN TRỊ (IN-GAME SANDBOX EDITOR) --- */
+function renderEditor(box) {
+  const mc = myClub();
+  box.innerHTML = `
+    <div class="card" style="margin-bottom:12px;border-color:var(--gold);">
+      <div class="card-title"><span>🛠️ Bảng Quản Trị Trực Tiếp (In-Game Sandbox Editor)</span></div>
+      <div class="grid g3">
+        <button class="btn" onclick="S.budget=+(S.budget+50).toFixed(1);saveGame();renderView();toast('+£50M Ngân sách!');">💰 Cộng +£50M Ngân sách</button>
+        <button class="btn-gold" onclick="S.budget=+(S.budget+250).toFixed(1);saveGame();renderView();toast('+£250M Ngân sách!');">💎 Cộng +£250M Ngân sách</button>
+        <button class="btn" onclick="S.boardConfidence=100;saveGame();renderView();toast('Niềm tin BLĐ đạt 100%!');">👔 Niềm tin BLĐ 100%</button>
+        <button class="btn" onclick="edHealAll()">💚 Hồi 100% Thể lực & Xóa Thẻ/Chấn thương</button>
+        <button class="btn-gold" onclick="edBuffTeam()">⚡ Tăng +3 OVR & POT toàn đội</button>
+        <button class="btn-dark" onclick="edAddSuperstar()">🌟 Thêm Siêu Sao OVR 93 vào Đội</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>✏️ Chỉnh Sửa Chỉ Số Từng Cầu Thủ (${mc.players.length} người)</span></div>
+      <div style="max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
+        ${mc.players.map((p, i) => `<div style="display:grid;grid-template-columns:1.8fr 68px 68px 68px auto;gap:6px;align-items:center;background:#08101d;padding:6px 8px;border-radius:8px;">
+          <input id="ed-n-${i}" value="${p.name.replace(/"/g,'&quot;')}">
+          <input id="ed-o-${i}" type="number" min="45" max="99" value="${p.ovr}" title="OVR">
+          <input id="ed-p-${i}" type="number" min="50" max="99" value="${p.pot}" title="POT">
+          <input id="ed-a-${i}" type="number" min="15" max="42" value="${p.age}" title="Tuổi">
+          <button class="btn" onclick="edSavePlayer(${i})">Lưu</button>
+        </div>`).join('')}
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;">Thứ tự các ô: Tên cầu thủ | Chỉ số OVR | Tiềm năng POT | Tuổi</div>
+    </div>
+  `;
+}
+
+function edHealAll() {
+  myClub().players.forEach(p => { p.fitness = 100; p.morale = 100; p.injured = 0; p.suspended = 0; p.yellow = 0; });
+  saveGame(); renderView(); toast('Đã hồi 100% thể lực & xóa mọi chấn thương/treo giò!');
+}
+function edBuffTeam() {
+  myClub().players.forEach(p => { p.ovr = Math.min(99, p.ovr + 3); p.pot = Math.min(99, Math.max(p.ovr, p.pot + 3)); p.value = calcValue(p.ovr, p.age); });
+  saveGame(); renderView(); toast('Toàn đội đã được tăng +3 OVR & POT!');
+}
+function edAddSuperstar() {
+  const star = parsePlayer('Lamine Yamal|FWD|93|18|Barcelona');
+  star.pot = 98; myClub().players.unshift(star);
+  saveGame(); renderView(); toast('🌟 Đã bổ sung siêu sao Lamine Yamal (OVR 93) vào đội!');
+}
+function edSavePlayer(i) {
+  const p = myClub().players[i];
+  if (!p) return;
+  p.name = document.getElementById(`ed-n-${i}`).value.trim() || p.name;
+  p.ovr = Math.min(99, Math.max(40, +document.getElementById(`ed-o-${i}`).value || p.ovr));
+  p.pot = Math.min(99, Math.max(p.ovr, +document.getElementById(`ed-p-${i}`).value || p.pot));
+  p.age = Math.min(44, Math.max(15, +document.getElementById(`ed-a-${i}`).value || p.age));
+  p.value = calcValue(p.ovr, p.age);
+  saveGame(); renderView(); toast(`Đã cập nhật chỉ số cho ${p.name}!`);
+}
+
+/* =========================================================================
+   7. ENGINE MÔ PHỎNG TRẬN ĐẤU 2D CANVAS + VAR + THỐNG KÊ xG + HỌP BÁO
+   ========================================================================= */
+let M = null; // Trạng thái trận đang chạy
+
+function triggerVARBanner(checkMsg, ok, verdictMsg) {
+  if (!S.varEnabled) return;
+  const pop = document.getElementById('var-popup');
+  Sound.varBeep();
+  pop.style.borderColor = '#fbbf24';
+  pop.innerHTML = `<div class="badge" style="background:#fbbf24;color:#000;margin-bottom:4px;">🖥️ VAR CHECKING - STOCKLEY PARK</div><div style="font-size:13px;font-weight:700;">${checkMsg}</div>`;
+  pop.style.display = 'block';
+  setTimeout(() => {
+    Sound.varBeep(ok);
+    pop.style.borderColor = ok ? '#10b981' : '#ef4444';
+    pop.innerHTML = `<div class="badge" style="background:${ok?'#10b981':'#ef4444'};color:#000;margin-bottom:4px;">PHÁN QUYẾT VAR</div><div style="font-size:13px;font-weight:800;">${verdictMsg}</div>`;
+    setTimeout(() => { pop.style.display = 'none'; }, 2300);
+  }, 1500);
+}
+
+function openMatchModal() {
+  ensureValidLineup();
+  const task = getNextTask();
+  if (task.type === 'end_season') return;
+  const mc = myClub();
+
+  // Áp dụng chế độ chuẩn bị trước trận
+  if (S.prepMode === 'rest') mc.players.forEach(p => p.fitness = Math.min(100, p.fitness + 12));
+  else mc.players.forEach(p => { if (S.lineupIds.includes(p.id)) p.fitness = Math.max(55, p.fitness - 4); });
+
+  const isHome = task.type === 'epl' ? task.isHome : true;
+  const homeTeam = isHome ? mc : task.opp;
+  const awayTeam = isHome ? task.opp : mc;
+
+  M = {
+    task, isHome, homeTeam, awayTeam,
+    min: 0, speed: 1, timer: null, animId: null, finished: false,
+    hG: 0, aG: 0, hXG: 0, aXG: 0, hShots: 0, aShots: 0, hSOT: 0, aSOT: 0,
+    subsLeft: 5, shoutCooldown: 0, shoutMod: { att:0, def:0 }, redCardMod: 0,
+    scorers: [], logs: [],
+    ball: { x: 320, y: 200, vx: 2.2, vy: 1.5 },
+    dots: Array.from({length:22}, (_,i) => ({
+      home: i < 11,
+      baseX: i < 11 ? 70 + (i%4)*62 : 570 - (i%4)*62,
+      baseY: 55 + ((i%11)*29) % 300,
+      x: i < 11 ? 120 : 520, y: 200
+    }))
+  };
+
+  document.getElementById('m-comp-label').textContent = task.compName;
+  document.getElementById('m-home-name').textContent = homeTeam.name;
+  document.getElementById('m-away-name').textContent = awayTeam.name;
+  document.getElementById('m-score').textContent = '0 - 0';
+  document.getElementById('m-clock').textContent = "01'";
+  document.getElementById('m-scorers').textContent = '';
+  document.getElementById('m-subs-left').textContent = '5';
+  document.getElementById('m-post-panel').style.display = 'none';
+  document.getElementById('m-live-controls').style.display = 'block';
+  document.getElementById('btn-instant').disabled = false;
+
+  document.getElementById('m-form-sel').innerHTML = Object.keys(FORMATIONS).map(k => `<option value="${k}" ${S.formation===k?'selected':''}>${k}</option>`).join('');
+  document.getElementById('m-style-sel').innerHTML = Object.values(STYLES).map(s => `<option value="${s.id}" ${S.style===s.id?'selected':''}>${s.name}</option>`).join('');
+
+  addMatchLog(`🎺 Trọng tài nổi hồi còi khai cuộc tại sân ${isHome ? mc.stadium : (task.opp.stadium || 'Wembley')}!`);
+  updateLiveStatsUI();
+  document.getElementById('match-modal').style.display = 'flex';
+  Sound.whistle();
+  setMatchSpeed(1);
+  animateCanvas();
+}
+
+function addMatchLog(txt, highlight = false) {
+  M.logs.unshift(`<div style="padding:4px 0;border-bottom:1px solid #142238;font-size:11.5px;${highlight?'color:var(--gold);font-weight:800;':''}">${txt}</div>`);
+  document.getElementById('m-log').innerHTML = M.logs.join('');
+}
+
+function setMatchSpeed(sp) {
+  if (!M || M.finished) return;
+  M.speed = sp;
+  [1,2,4].forEach(x => document.getElementById('sp-'+x).className = x===sp ? 'btn' : 'btn-dark');
+  clearInterval(M.timer);
+  M.timer = setInterval(stepMatchMinute, Math.round(420 / sp));
+}
+
+function changeLiveTactics() {
+  S.formation = document.getElementById('m-form-sel').value;
+  S.style = document.getElementById('m-style-sel').value;
+  addMatchLog(`📋 Phút ${M.min}': Bạn chuyển sang sơ đồ ${S.formation} (${STYLES[S.style].name}).`);
+}
+
+function useShout(type) {
+  if (!M || M.finished) return;
+  if (M.shoutCooldown > 0) return toast(`Chờ ${M.shoutCooldown} phút nữa mới có thể chỉ đạo tiếp!`);
+  M.shoutCooldown = 15;
+  if (type === 'tighten') { M.shoutMod = { att:-3, def:7 }; addMatchLog(`🛡️ Phút ${M.min}': HLV hô hào toàn đội siết chặt cự ly đội hình! (+DEF)`, true); }
+  else if (type === 'allout') { M.shoutMod = { att:8, def:-5 }; addMatchLog(`🔥 Phút ${M.min}': HLV yêu cầu dâng cao đội hình tấn công tổng lực! (+ATT)`, true); }
+  else {
+    M.shoutMod = { att:4, def:3 };
+    myClub().players.forEach(p => { if (S.lineupIds.includes(p.id)) p.morale = Math.min(100, p.morale + 4); });
+    addMatchLog(`👏 Phút ${M.min}': HLV khích lệ tinh thần, Đội trưởng thúc giục toàn đội chiến đấu!`, true);
+  }
+}
+
+function autoSubTired() {
+  if (!M || M.finished || M.subsLeft <= 0) return toast('Đã hết lượt thay người!');
+  const mc = myClub();
+  const onPitch = S.lineupIds.map((id, idx) => ({ p: mc.players.find(x=>x.id===id), idx })).filter(x=>x.p).sort((a,b)=>a.p.fitness - b.p.fitness);
+  const bench = mc.players.filter(p => !S.lineupIds.includes(p.id) && p.injured <= 0 && p.suspended <= 0).sort((a,b)=>b.ovr - a.ovr);
+  if (!bench.length || !onPitch.length) return toast('Không còn cầu thủ dự bị khả dụng!');
+  const out = onPitch[0];
+  const subIn = bench.find(b => b.pos === out.p.pos) || bench[0];
+  S.lineupIds[out.idx] = subIn.id;
+  M.subsLeft--;
+  document.getElementById('m-subs-left').textContent = M.subsLeft;
+  addMatchLog(`🔄 Phút ${M.min}': Thay người — <b>${subIn.name}</b> vào sân thay cho <b>${out.p.name}</b>.`);
+}
+
+function pickGoalscorer(isMyGoal) {
+  if (isMyGoal) {
+    const xi = S.lineupIds.map(id => myClub().players.find(x=>x.id===id)).filter(Boolean);
+    const pool = [];
+    xi.forEach(p => {
+      const w = p.pos === 'FWD' ? 6 : p.pos === 'MID' ? 3 : p.pos === 'DEF' ? 1 : 0;
+      for (let i=0;i<w;i++) pool.push(p);
+    });
+    const scorer = pool[Math.floor(Math.random()*pool.length)] || xi[xi.length-1];
+    const assisters = xi.filter(p => p.id !== scorer.id && p.pos !== 'GK');
+    const ast = assisters[Math.floor(Math.random()*assisters.length)];
+    if (scorer) scorer.goals++;
+    if (ast && Math.random() < 0.75) ast.assists++;
+    return scorer ? scorer.name : 'Cầu thủ đội nhà';
+  } else {
+    const opp = M.task.opp;
+    if (opp.players && opp.players.length) {
+      const fwds = opp.players.filter(p => p.pos === 'FWD' || p.pos === 'MID');
+      const sc = fwds[Math.floor(Math.random()*fwds.length)] || opp.players[0];
+      sc.goals = (sc.goals || 0) + 1;
+      return sc.name;
+    }
+    if (opp.stars && opp.stars.length) return opp.stars[Math.floor(Math.random()*opp.stars.length)];
+    return 'Tiền đạo đối phương';
+  }
+}
+
+function stepMatchMinute(silentMode = false) {
+  if (!M || M.finished) return;
+  M.min++;
+  if (M.shoutCooldown > 0) { M.shoutCooldown--; if (M.shoutCooldown === 0) M.shoutMod = { att:0, def:0 }; }
+
+  const myR = getTeamRatings(myClub(), true);
+  const oppR = getTeamRatings(M.task.opp, false);
+  const capBonus = (M.isHome ? M.hG < M.aG : M.aG < M.hG) && S.lineupIds.includes(S.captainId) ? 3 : 0;
+  const trainBonus = S.prepMode === 'train' ? 2 : 0;
+
+  const myAtt = myR.att + M.shoutMod.att + capBonus + trainBonus + M.redCardMod;
+  const myDef = myR.def + M.shoutMod.def + trainBonus + M.redCardMod;
+  const homeBonus = M.task.type === 'epl' ? (M.isHome ? 2.5 : -1.5) : 0;
+
+  const myChance = Math.max(0.008, 0.025 + (myAtt - oppR.def + homeBonus) * 0.0014);
+  const oppChance = Math.max(0.008, 0.024 + (oppR.att - myDef - homeBonus) * 0.0014);
+
+  // Cơ hội của đội bạn
+  if (Math.random() < myChance * 1.9) {
+    const xg = +(0.07 + Math.random() * 0.34).toFixed(2);
+    if (M.isHome) { M.hShots++; M.hXG = +(M.hXG + xg).toFixed(2); } else { M.aShots++; M.aXG = +(M.aXG + xg).toFixed(2); }
+    if (Math.random() < 0.46) {
+      if (M.isHome) M.hSOT++; else M.aSOT++;
+      if (Math.random() < 0.42 + (myAtt - oppR.def)*0.006) {
+        // Kiểm tra VAR ngẫu nhiên (18%)
+        if (!silentMode && S.varEnabled && Math.random() < 0.18) {
+          if (Math.random() < 0.28) {
+            triggerVARBanner('Kiểm tra việt vị bàn thắng của đội bạn...', false, '❌ VAR TỪ CHỐI BÀN THẮNG! Lỗi việt vị 9cm.');
+            addMatchLog(`🖥️ ${M.min}': VAR từ chối bàn thắng của đội bạn vì lỗi việt vị!`);
+          } else {
+            scoreGoal(true, silentMode, true);
+          }
+        } else {
+          scoreGoal(true, silentMode, false);
+        }
+      }
+    }
+  }
+
+  // Cơ hội của đối thủ
+  if (Math.random() < oppChance * 1.9) {
+    const xg = +(0.07 + Math.random() * 0.32).toFixed(2);
+    if (M.isHome) { M.aShots++; M.aXG = +(M.aXG + xg).toFixed(2); } else { M.hShots++; M.hXG = +(M.hXG + xg).toFixed(2); }
+    if (Math.random() < 0.45) {
+      if (M.isHome) M.aSOT++; else M.hSOT++;
+      if (Math.random() < 0.40 + (oppR.att - myDef)*0.006) {
+        if (!silentMode && S.varEnabled && Math.random() < 0.18 && Math.random() < 0.38) {
+          triggerVARBanner(`Kiểm tra bàn thắng của ${M.task.opp.name}...`, false, '❌ VAR HỦY BÀN THẮNG ĐỐI THỦ (Phạm lỗi kéo áo)!');
+          addMatchLog(`🖥️ ${M.min}': Thoát thua! VAR hủy bàn thắng của ${M.task.opp.name}!`, true);
+        } else {
+          scoreGoal(false, silentMode, false);
+        }
+      }
+    }
+  }
+
+  // Sự kiện thẻ phạt & chấn thương nhẹ
+  if (Math.random() < 0.014) {
+    const xi = S.lineupIds.map(id => myClub().players.find(x=>x.id===id)).filter(Boolean);
+    const p = xi[Math.floor(Math.random()*xi.length)];
+    if (p) {
+      p.yellow++;
+      addMatchLog(`🟨 ${M.min}': <b>${p.name}</b> nhận thẻ vàng (${p.yellow}/5).`);
+      if (p.yellow % 5 === 0) p.suspended = 1;
+    }
+  }
+
+  if (!silentMode) {
+    document.getElementById('m-clock').textContent = M.min + "'";
+    updateLiveStatsUI();
+  }
+
+  if (M.min >= 90) finishMatch();
+}
+
+function scoreGoal(isMyGoal, silentMode, withVarOk) {
+  const name = pickGoalscorer(isMyGoal);
+  const mySideHome = M.isHome;
+  if ((isMyGoal && mySideHome) || (!isMyGoal && !mySideHome)) M.hG++; else M.aG++;
+  M.scorers.push(`${name} ${M.min}'`);
+  if (!silentMode) {
+    Sound.goal();
+    if (withVarOk) triggerVARBanner(`Kiểm tra vị trí của ${name}...`, true, '✅ VAR CÔNG NHẬN BÀN THẮNG HỢP LỆ!');
+    document.getElementById('m-score').textContent = `${M.hG} - ${M.aG}`;
+    document.getElementById('m-scorers').textContent = '⚽ ' + M.scorers.join(', ');
+    M.ball.x = 320; M.ball.y = 200;
+  }
+  addMatchLog(`⚽ <b>VÀOOO! ${M.min}'</b> — <b>${name}</b> lập công! Tỷ số: ${M.hG} - ${M.aG}`, true);
+}
+
+function instantFinishMatch() {
+  if (!M || M.finished) return;
+  clearInterval(M.timer);
+  while (M.min < 90 && !M.finished) stepMatchMinute(true);
+  document.getElementById('m-score').textContent = `${M.hG} - ${M.aG}`;
+  document.getElementById('m-clock').textContent = "90' FT";
+  document.getElementById('m-scorers').textContent = M.scorers.length ? '⚽ ' + M.scorers.join(', ') : '';
+  updateLiveStatsUI();
+}
+
+function updateLiveStatsUI() {
+  const totShots = (M.hShots + M.aShots) || 1;
+  const hPoss = Math.min(68, Math.max(32, Math.round(50 + (M.hShots - M.aShots) * 2.2)));
+  document.getElementById('m-stats-panel').innerHTML = `
+    <div style="font-weight:800;color:var(--gold);font-size:12px;margin-bottom:6px;">📊 Thống Kê Chuyên Sâu (xG & Kiểm soát)</div>
+    <div style="display:flex;justify-content:space-between;font-size:11.5px;"><b>${M.hXG.toFixed(2)}</b><span style="color:var(--muted)">Bàn thắng kỳ vọng (xG)</span><b>${M.aXG.toFixed(2)}</b></div>
+    <div class="bar-bg" style="display:flex;margin-bottom:6px;"><div style="width:${(M.hXG/((M.hXG+M.aXG)||1))*100}%;background:var(--em);"></div><div style="flex:1;background:var(--gold);"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:11.5px;"><b>${hPoss}%</b><span style="color:var(--muted)">Kiểm soát bóng</span><b>${100-hPoss}%</b></div>
+    <div class="bar-bg" style="display:flex;margin-bottom:6px;"><div style="width:${hPoss}%;background:#3b82f6;"></div><div style="flex:1;background:#64748b;"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:11.5px;"><b>${M.hShots} (${M.hSOT})</b><span style="color:var(--muted)">Sút (Trúng đích)</span><b>${M.aShots} (${M.aSOT})</b></div>
+  `;
+}
+
+function animateCanvas() {
+  const cvs = document.getElementById('matchCanvas');
+  if (!cvs || !M) return;
+  const ctx = cvs.getContext('2d');
+  ctx.clearRect(0,0,640,400);
+  // Mặt sân sọc cỏ
+  for (let i=0;i<8;i++) { ctx.fillStyle = i%2===0 ? '#0d6b43' : '#0b5d3a'; ctx.fillRect(i*80,0,80,400); }
+  ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = 2;
+  ctx.strokeRect(16,16,608,368);
+  ctx.beginPath(); ctx.moveTo(320,16); ctx.lineTo(320,384); ctx.stroke();
+  ctx.beginPath(); ctx.arc(320,200,52,0,Math.PI*2); ctx.stroke();
+  ctx.strokeRect(16,110,85,180); ctx.strokeRect(539,110,85,180);
+
+  if (!M.finished) {
+    M.ball.x += M.ball.vx * M.speed * 0.8;
+    M.ball.y += M.ball.vy * M.speed * 0.8;
+    if (M.ball.x < 26 || M.ball.x > 614) M.ball.vx *= -1;
+    if (M.ball.y < 26 || M.ball.y > 374) M.ball.vy *= -1;
+    if (Math.random() < 0.04) { M.ball.vx = (Math.random()-0.5)*5.5; M.ball.vy = (Math.random()-0.5)*4.5; }
+  }
+
+  M.dots.forEach((d, idx) => {
+    const tx = (d.baseX + (M.ball.x - 320)*0.32);
+    const ty = (d.baseY + (M.ball.y - 200)*0.25);
+    if (!M.finished) { d.x += (tx - d.x)*0.06; d.y += (ty - d.y)*0.06; }
+    ctx.beginPath(); ctx.arc(d.x, d.y, 8, 0, Math.PI*2);
+    ctx.fillStyle = d.home ? (M.homeTeam.c1 || '#ef4444') : (M.awayTeam.c1 || '#3b82f6');
+    ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+  });
+
+  ctx.beginPath(); ctx.arc(M.ball.x, M.ball.y, 5.5, 0, Math.PI*2);
+  ctx.fillStyle = '#fbbf24'; ctx.fill(); ctx.strokeStyle = '#000'; ctx.stroke();
+
+  if (document.getElementById('match-modal').style.display === 'flex') {
+    M.animId = requestAnimationFrame(animateCanvas);
+  }
+}
+
+/* =========================================================================
+   8. KẾT THÚC TRẬN, LOẠT LUÂN LƯU, CẬP NHẬT BXH & HỌP BÁO
+   ========================================================================= */
+function finishMatch() {
+  M.finished = true;
+  clearInterval(M.timer);
+  Sound.whistle();
+  document.getElementById('btn-instant').disabled = true;
+  document.getElementById('m-live-controls').style.display = 'none';
+
+  const myGoals = M.isHome ? M.hG : M.aG;
+  const oppGoals = M.isHome ? M.aG : M.hG;
+  let penNote = '';
+  let myWin = myGoals > oppGoals;
+  const isDraw = myGoals === oppGoals;
+
+  if (M.task.isKnockout && isDraw) {
+    myWin = Math.random() < 0.55;
+    penNote = myWin ? ' (Thắng luân lưu 5-4)' : ' (Thua luân lưu 3-4)';
+    addMatchLog(`🎯 Loạt sút luân lưu 11m cân não: Đội bạn ${myWin ? 'THẮNG 5-4' : 'THUA 3-4'}!`, true);
+  }
+  document.getElementById('m-clock').textContent = "90' KẾT THÚC" + penNote;
+
+  // Chấm điểm cầu thủ & bầu chọn MOTM
+  const mc = myClub();
+  const ratings = S.lineupIds.map(id => mc.players.find(x=>x.id===id)).filter(Boolean).map(p => {
+    const score = Math.min(10, Math.max(5.0, +(6.5 + (myGoals - oppGoals)*0.3 + Math.random()*1.6).toFixed(1)));
+    return { name: p.name, pos: p.pos, score };
+  }).sort((a,b) => b.score - a.score);
+  const motm = ratings[0] || { name:'Đội trưởng', score:8.0 };
+
+  // Giảm thể lực, xử lý hồi phục chấn thương/treo giò & thu chi tài chính
+  const drain = STYLES[S.style].drain;
+  mc.players.forEach(p => {
+    if (S.lineupIds.includes(p.id)) {
+      p.fitness = Math.max(45, p.fitness - drain - Math.floor(Math.random()*4));
+      p.morale = Math.min(100, Math.max(40, p.morale + (myWin ? 4 : isDraw ? 0 : -4)));
+      // Rủi ro chấn thương giảm theo cấp Trung tâm Y tế
+      const injRisk = 0.024 * (1 - S.facilities.medical * 0.15);
+      if (Math.random() < injRisk) {
+        p.injured = 2 + Math.floor(Math.random()*4);
+        addMatchLog(`🚑 Tin xấu: <b>${p.name}</b> dính chấn thương phải nghỉ ${p.injured} vòng!`);
+      }
+    } else {
+      p.fitness = Math.min(100, p.fitness + 14);
+      if (p.injured > 0) p.injured--;
+      if (p.suspended > 0) p.suspended--;
+    }
+  });
+
+  // Cập nhật giải đấu
+  if (M.task.type === 'epl') {
+    const wages = mc.players.reduce((s,p)=>s+(p.wage||0.04),0);
+    const gate = M.isHome ? (1.2 + S.facilities.stadium * 0.55) : 0.35;
+    S.budget = +(S.budget + gate - wages).toFixed(2);
+
+    // Ghi kết quả trận của mình & mô phỏng 9 trận còn lại của vòng EPL
+    const rMatches = S.fixtures[S.round - 1];
+    rMatches.forEach(m => {
+      if (m.home === S.myClubId || m.away === S.myClubId) {
+        applyEPLResult(getClub(m.home), getClub(m.away), M.hG, M.aG);
+      } else {
+        const hc = getClub(m.home), ac = getClub(m.away);
+        const diff = (hc.baseOvr - ac.baseOvr + 2.5) * 0.08;
+        const hg = Math.max(0, Math.round(1.3 + diff + (Math.random()*2.2 - 1.0)));
+        const ag = Math.max(0, Math.round(1.1 - diff + (Math.random()*2.1 - 1.0)));
+        if (hg > 0 && hc.players.length) hc.players[Math.floor(Math.random()*Math.min(6,hc.players.length))+10].goals++;
+        if (ag > 0 && ac.players.length) ac.players[Math.floor(Math.random()*Math.min(6,ac.players.length))+10].goals++;
+        applyEPLResult(hc, ac, hg, ag);
+      }
+    });
+
+    S.boardConfidence = Math.min(100, Math.max(0, S.boardConfidence + (myWin ? 4 : isDraw ? 0 : -6)));
+    // Tự động chèn lịch Cúp Ăn 6 vào các mốc vòng đấu
+    const cupSchedule = { 4:'carabao', 8:'ucl', 11:'fa', 14:'carabao', 17:'ucl', 19:'cwc', 22:'fa', 25:'carabao', 27:'ucl', 30:'fa', 32:'cwc', 34:'ucl', 36:'fa' };
+    const autoCup = cupSchedule[S.round];
+    if (autoCup && S.cups[autoCup] && !S.cups[autoCup].done && !S.pendingCupQueue.includes(autoCup)) {
+      S.pendingCupQueue.push(autoCup);
+    }
+    S.round++;
+  } else {
+    // Xử lý kết quả trận Cúp Ăn 6
+    const ck = M.task.cupKey;
+    const c = S.cups[ck];
+    S.pendingCupQueue = S.pendingCupQueue.filter(k => k !== ck);
+    if (myWin) {
+      if (ck === 'cs' || ck === 'usc') {
+        c.done = true; c.won = true; S.trophies[ck]++; S.budget = +(S.budget + c.prize).toFixed(1);
+        addMatchLog(`🏆 CHÚC MỪNG! Đội bóng nâng cao chiếc cúp <b>${c.name}</b> (+£${c.prize}M)!`, true);
+      } else {
+        c.step++;
+        S.budget = +(S.budget + 3.5).toFixed(1);
+        if (c.step >= c.rounds.length) {
+          c.done = true; c.won = true; S.trophies[ck]++; S.budget = +(S.budget + c.prize).toFixed(1);
+          addMatchLog(`🏆 VÔ ĐỊCH <b>${c.name}</b>! Tiền thưởng +£${c.prize}M đã chuyển vào quỹ CLB!`, true);
+        }
+      }
+      S.boardConfidence = Math.min(100, S.boardConfidence + 5);
+    } else {
+      c.done = true;
+      S.boardConfidence = Math.max(0, S.boardConfidence - 3);
+    }
+  }
+
+  saveGame();
+
+  // Mở bảng chấm điểm MOTM & Họp báo sau trận
+  document.getElementById('m-post-panel').style.display = 'block';
+  document.getElementById('m-post-panel').innerHTML = `
+    <div class="card" style="border-color:var(--gold);background:#091322;">
+      <div style="font-weight:800;color:var(--gold);margin-bottom:6px;">⭐ Cầu thủ xuất sắc nhất trận (MOTM): ${motm.name} (${motm.score} điểm)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;">
+        ${ratings.slice(0,6).map(r => `<span class="badge" style="background:#152238;">${r.name}: <b style="color:var(--em)">${r.score}</b></span>`).join('')}
+      </div>
+      <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">🎙️ Họp báo sau trận: Phóng viên Sky Sports hỏi cảm nghĩ của bạn về màn trình diễn hôm nay?</div>
+      <div class="grid g3">
+        <button class="btn" onclick="answerPress('praise')">👏 "Các cầu thủ đã chơi tuyệt vời!" (+Tinh thần)</button>
+        <button class="btn-dark" onclick="answerPress('strict')">🔥 "Chúng tôi cần kỷ luật hơn nữa!" (+Niềm tin BLĐ)</button>
+        <button class="btn-gold" onclick="answerPress('calm')">🎯 "Toàn đội tập trung cho trận kế tiếp" (Cân bằng)</button>
+      </div>
+    </div>
+  `;
+}
+
+function applyEPLResult(hc, ac, hg, ag) {
+  hc.p++; ac.p++; hc.gf += hg; hc.ga += ag; ac.gf += ag; ac.ga += hg;
+  if (hg > ag) { hc.w++; hc.pts += 3; ac.l++; hc.form.push('W'); ac.form.push('L'); }
+  else if (hg < ag) { ac.w++; ac.pts += 3; hc.l++; hc.form.push('L'); ac.form.push('W'); }
+  else { hc.d++; ac.d++; hc.pts += 1; ac.pts += 1; hc.form.push('D'); ac.form.push('D'); }
+}
+
+function answerPress(choice) {
+  if (choice === 'praise') myClub().players.forEach(p => p.morale = Math.min(100, p.morale + 5));
+  else if (choice === 'strict') S.boardConfidence = Math.min(100, S.boardConfidence + 3);
+  else { S.boardConfidence = Math.min(100, S.boardConfidence + 2); }
+
+  document.getElementById('match-modal').style.display = 'none';
+  checkBoardSack();
+  saveGame(); renderView();
+}
+
+function checkBoardSack() {
+  if (S.boardConfidence >= 20) return;
+  const lowClubs = S.clubs.filter(c => c.id !== S.myClubId).slice(-3);
+  const gm = document.getElementById('generic-modal');
+  document.getElementById('generic-modal-body').innerHTML = `
+    <div class="card-title"><span style="color:#f87171;">🚨 THÔNG BÁO TỪ BAN LÃNH ĐẠO</span></div>
+    <p style="font-size:13px;margin-bottom:12px;">Do chuỗi phong độ kém làm Niềm tin BLĐ tụt xuống dưới 20%, bạn đã phải rời ghế nóng tại <b>${myClub().name}</b>. Tuy nhiên, 3 CLB dưới đây lập tức gửi lời mời bạn về giải cứu:</p>
+    <div class="grid g3">
+      ${lowClubs.map(c => `<button class="btn-gold" onclick="acceptNewJob('${c.id}')">✍️ Dẫn dắt ${c.name}</button>`).join('')}
+    </div>
+  `;
+  gm.style.display = 'flex';
+}
+
+function acceptNewJob(newId) {
+  S.myClubId = newId;
+  S.boardConfidence = 75;
+  S.budget = 45;
+  autoPickLineup(true);
+  closeGenericModal(); saveGame(); renderView();
+  toast(`Bạn đã chính thức nhậm chức HLV trưởng ${myClub().name}!`);
+}
+
+/* =========================================================================
+   9. CHUYỂN MÙA GIẢI, LÊN/XUỐNG HẠNG THỰC TẾ & PHÁT TRIỂN CẦU THỦ
+   ========================================================================= */
+function advanceToNextSeason() {
+  const sorted = getSortedTable();
+  const myRank = sorted.findIndex(c => c.id === S.myClubId) + 1;
+  const champ = sorted[0];
+
+  if (champ.id === S.myClubId) S.trophies.epl++;
+  if (myRank <= S.sponsor.target) {
+    S.budget = +(S.budget + S.sponsor.bonus).toFixed(1);
+    toast(`🎉 Đạt mục tiêu tài trợ Top ${S.sponsor.target}! Nhận thưởng +£${S.sponsor.bonus}M!`);
+  }
+  const prizeByRank = Math.max(12, 62 - (myRank - 1) * 2.5);
+  S.budget = +(S.budget + prizeByRank).toFixed(1);
+
+  // Vua phá lưới mùa giải
+  let bestP = { name:'Erling Haaland', goals:0 };
+  S.clubs.forEach(c => c.players.forEach(p => { if (p.goals > bestP.goals) bestP = p; }));
+  S.hallOfFame.unshift({ season: S.season, champion: champ.name, myRank, club: myClub().name, pts: myClub().pts, scorer: `${bestP.name} (${bestP.goals} bàn)` });
+
+  // Thăng/Xuống hạng 3 đội cuối bảng (nếu đội người chơi nằm top 18-20 mà không bị sa thải thì hoán đổi 3 đội AI cuối)
+  const relegated = sorted.slice(-3).filter(c => c.id !== S.myClubId);
+  const promoted = S.champPool.splice(0, relegated.length);
+  relegated.forEach(rel => {
+    const idx = S.clubs.findIndex(c => c.id === rel.id);
+    if (idx !== -1 && promoted.length) {
+      const pro = promoted.shift();
+      S.champPool.push(rel);
+      S.clubs[idx] = pro;
+    }
+  });
+
+  // Cập nhật tuổi, OVR theo POT & trả cầu thủ mượn
+  const trainLv = S.facilities.training;
+  S.clubs.forEach(c => {
+    c.pts = 0; c.p = 0; c.w = 0; c.d = 0; c.l = 0; c.gf = 0; c.ga = 0; c.form = [];
+    c.players = c.players.filter(p => !p.isLoan);
+    c.players.forEach(p => {
+      p.age++; p.goals = 0; p.assists = 0; p.yellow = 0; p.suspended = 0; p.injured = 0; p.fitness = 100;
+      if (c.id === S.myClubId) p.contract = Math.max(1, p.contract - 1);
+      if (p.age <= 23 && p.ovr < p.pot) {
+        const gain = 1 + Math.floor(Math.random() * (c.id === S.myClubId ? 1 + Math.ceil(trainLv/2) : 2));
+        p.ovr = Math.min(p.pot, p.ovr + gain);
+      } else if (p.age >= 32) {
+        p.ovr = Math.max(65, p.ovr - (Math.random() < 0.65 ? 1 : 2));
+      }
+      p.value = calcValue(p.ovr, p.age);
+      p.wage = calcWage(p.ovr);
+    });
+  });
+
+  S.season++;
+  S.round = 1;
+  S.boardConfidence = Math.max(75, S.boardConfidence);
+  S.fixtures = generateRoundRobin(S.clubs.map(c => c.id));
+  S.cups = initCupsForSeason(S.clubs, S.myClubId, myRank <= 6);
+  S.pendingCupQueue = ['cs'];
+  if (myRank === 1 || S.trophies.ucl > 0) S.pendingCupQueue.push('usc');
+  S.market = buildMarket();
+  S.youth = buildYouth(S.facilities.academy);
+
+  autoPickLineup(true);
+  saveGame(); renderView();
+  toast(`🌟 Chào mừng bước sang Mùa giải ${S.season}! Đã nhận thưởng bản quyền truyền hình +£${prizeByRank.toFixed(1)}M!`);
+}
+
+/* =========================================================================
+   10. SAO LƯU / KHÔI PHỤC MÃ SAVE & RESET GAME
+   ========================================================================= */
+function closeGenericModal() { document.getElementById('generic-modal').style.display = 'none'; }
+
+function openBackupModal() {
+  const gm = document.getElementById('generic-modal');
+  const code = S ? btoa(unescape(encodeURIComponent(JSON.stringify(S)))) : '';
+  document.getElementById('generic-modal-body').innerHTML = `
+    <div class="card-title"><span>💾 Xuất / Nhập Mã Sao Lưu Tiến Trình</span><button class="btn-dark" onclick="closeGenericModal()">✕</button></div>
+    ${S ? `<div style="margin-bottom:12px;">
+      <div style="font-size:12px;margin-bottom:4px;color:var(--gold);">📤 Sao chép mã Save hiện tại để cất giữ:</div>
+      <textarea id="exp-area" rows="3" style="width:100%;" readonly>${code}</textarea>
+      <button class="btn-gold" style="margin-top:6px;" onclick="const a=document.getElementById('exp-area');a.select();document.execCommand('copy');toast('Đã sao chép mã Save!');">📋 Sao chép Mã Save</button>
+    </div>` : ''}
+    <div>
+      <div style="font-size:12px;margin-bottom:4px;color:var(--em);">📥 Dán mã Save đã lưu để khôi phục:</div>
+      <textarea id="imp-area" rows="3" style="width:100%;" placeholder="Dán chuỗi mã Save vào đây..."></textarea>
+      <button class="btn" style="margin-top:6px;" onclick="importSaveCode()">⚡ Khôi phục ngay</button>
+    </div>
+  `;
+  gm.style.display = 'flex';
+}
+
+function importSaveCode() {
+  try {
+    const raw = document.getElementById('imp-area').value.trim();
+    const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+    if (!parsed || !parsed.clubs) throw new Error('Invalid');
+    S = parsed; saveGame(); closeGenericModal(); launchApp();
+    toast('Khôi phục dữ liệu mùa giải thành công!');
+  } catch(e) { toast('Mã Save không hợp lệ, vui lòng kiểm tra lại!'); }
+}
+
+function confirmReset() {
+  const gm = document.getElementById('generic-modal');
+  document.getElementById('generic-modal-body').innerHTML = `
+    <div class="card-title"><span style="color:#f87171;">⚠️ Xác nhận Tạo Sự Nghiệp Mới</span></div>
+    <p style="font-size:13px;margin-bottom:14px;">Toàn bộ tiến trình hiện tại sẽ bị xóa để chọn lại CLB từ đầu. Bạn chắc chắn muốn chơi mới?</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end;">
+      <button class="btn-dark" onclick="closeGenericModal()">Hủy</button>
+      <button class="btn-red" onclick="SafeStore.del(SAVE_KEY);S=null;closeGenericModal();renderSetupScreen();">🗑️ Xóa & Chọn lại CLB</button>
+    </div>
+  `;
+  gm.style.display = 'flex';
+}
+
+/* KHỞI ĐỘNG ỨNG DỤNG */
+(function boot() {
+  const saved = SafeStore.get(SAVE_KEY);
+  if (saved) {
+    try { S = JSON.parse(saved); if (S && S.clubs) return launchApp(); } catch(e) {}
+  }
+  renderSetupScreen();
+})();
+</script>
+<script src="pro-upgrade.js"></script>
+<script src="pro-upgrade.js"></script>
+  <script src="roles-tactics.js"></script>
+  <script src="ui-nextgen.js"></script>
+  <script src="pro-upgrade.js"></script>
+  <script src="roles-tactics.js"></script>
+  <script src="ui-nextgen.js"></script>
+  <script src="match3d-locker.js"></script>
+<script src="pro-upgrade.js"></script>
+  <script src="roles-tactics.js"></script>
+  <script src="ui-nextgen.js"></script>
+  <script src="match3d-locker.js"></script>
+  <script src="tactics3d-clauses.js"></script>
+<script src="pro-upgrade.js"></script>
+  <script src="roles-tactics.js"></script>
+  <script src="ui-nextgen.js"></script>
+  <script src="match3d-locker.js"></script>
+  <script src="tactics3d-clauses.js"></script>
+  <script src="graphics3d-ultra.js"></script>
+<script src="pro-upgrade.js"></script>
+  <script src="roles-tactics.js"></script>
+  <script src="ui-nextgen.js"></script>
+  <script src="match3d-locker.js"></script>
+  <script src="tactics3d-clauses.js"></script>
+  <script src="graphics3d-ultra.js"></script>
+  <script src="fm-match-engine.js"></script>
+<script src="pro-upgrade.js"></script>
+  <script src="roles-tactics.js"></script>
+  <script src="ui-nextgen.js"></script>
+  <script src="match3d-locker.js"></script>
+  <script src="tactics3d-clauses.js"></script>
+  <script src="graphics3d-ultra.js"></script>
+  <script src="fm-match-engine.js"></script>
+  <script src="datahub-setpiece.js"></script>
+  <script src="pro-upgrade.js"></script>
+  <script src="roles-tactics.js"></script>
+  <script src="ui-nextgen.js"></script>
+  <script src="match3d-locker.js"></script>
+  <script src="tactics3d-clauses.js"></script>
+  <script src="graphics3d-ultra.js"></script>
+  <script src="fm-match-engine.js"></script>
+  <script src="datahub-setpiece.js"></script>
+  <script src="world-dynasty.js"></script>
+</body>
+</html>

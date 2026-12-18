@@ -1,0 +1,312 @@
+/* ==========================================================================
+   GIAO DIỆN NEXT-GEN BROADCAST (ĐÃ CHUẨN HÓA 0 LỖI VS CODE)
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800;900&family=Chakra+Petch:wght@700;800&display=swap');
+
+:root {
+  --glass-bg: rgba(13, 22, 39, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.09);
+  --neon-em: #10b981;
+  --neon-gold: #fbbf24;
+  --pl-purple: #37003c;
+  --pl-pink: #ff2882;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif !important;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.16), transparent 38%),
+    radial-gradient(circle at 88% 12%, rgba(251, 191, 36, 0.13), transparent 36%),
+    radial-gradient(circle at 50% 95%, rgba(59, 130, 246, 0.12), transparent 45%),
+    #040812 !important;
+  background-attachment: fixed !important;
+  padding-bottom: 92px !important;
+}
+
+@media (min-width: 1024px) {
+  body.has-sidebar #main-app {
+    padding-left: 225px;
+  }
+  body.has-sidebar .bottom-nav {
+    top: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    width: 225px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    padding: 74px 10px 16px !important;
+    gap: 6px !important;
+    background: rgba(6, 11, 22, 0.94) !important;
+    border-top: none !important;
+    border-right: 1px solid var(--glass-border) !important;
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  body.has-sidebar .bottom-nav::before {
+    content: "⚽ PRO MANAGER 26";
+    position: absolute;
+    top: 22px;
+    left: 16px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(90deg, #34d399, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+  body.has-sidebar .nav-btn {
+    flex-direction: row !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding: 11px 14px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    border-radius: 11px !important;
+    text-align: left !important;
+  }
+  body.has-sidebar .nav-btn span:first-child {
+    font-size: 16px;
+  }
+  body {
+    padding-bottom: 28px !important;
+  }
+}
+
+/* Thanh Tin Nóng Chạy Ngang Kiểu Sky Sports Ticker */
+#sky-ticker-bar {
+  background: linear-gradient(90deg, #090f1d 0%, #111c33 50%, #090f1d 100%);
+  border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+  height: 30px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  font-size: 11.5px;
+  position: relative;
+  z-index: 45;
+}
+.ticker-badge {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #090d16;
+  font-weight: 900;
+  padding: 0 12px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.7px;
+  font-size: 10.5px;
+  flex-shrink: 0;
+  z-index: 2;
+  box-shadow: 6px 0 16px rgba(0, 0, 0, 0.6);
+}
+.ticker-track {
+  white-space: nowrap;
+  display: inline-block;
+  padding-left: 100%;
+  animation: tickerMove 34s linear infinite;
+  color: #e2e8f0;
+  font-weight: 600;
+}
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+@keyframes tickerMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Header Kính Mờ Hiện Đại */
+.topbar {
+  background: rgba(8, 14, 26, 0.82) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
+  backdrop-filter: blur(16px) saturate(160%) !important;
+  border-bottom: 1px solid var(--glass-border) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* Thẻ Glassmorphism Cards & Animation chuyển Tab */
+.card {
+  background: var(--glass-bg) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+  border-color: rgba(16, 185, 129, 0.32) !important;
+}
+#view-container > * {
+  animation: fadeSlideUp 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#hdr-budget, #hdr-conf, #m-score, #m-clock, .stat-num {
+  font-family: 'Chakra Petch', sans-serif !important;
+  letter-spacing: 0.5px;
+}
+
+.btn {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  color: #022c22 !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+}
+.btn-gold {
+  background: linear-gradient(135deg, #fbbf24, #d97706) !important;
+  color: #171305 !important;
+  box-shadow: 0 4px 16px rgba(251, 191, 36, 0.3);
+}
+button:active {
+  transform: scale(0.97);
+}
+
+/* Sân Chiến Thuật 2D */
+.pitch-2d {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 34px,
+      transparent 34px,
+      transparent 68px
+    ),
+    radial-gradient(circle at 50% 50%, #138253 0%, #0a5837 72%, #063d26 100%) !important;
+  border: 2px solid rgba(255, 255, 255, 0.45) !important;
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.55), 0 14px 30px rgba(0, 0, 0, 0.5) !important;
+}
+.p-node {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+.p-node:hover {
+  transform: translate(-50%, -56%) scale(1.09) !important;
+  z-index: 15;
+}
+.p-name-tag {
+  background: rgba(5, 10, 20, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Bảng Xếp Hạng */
+table thead th {
+  background: rgba(15, 23, 42, 0.85);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  font-size: 10.5px !important;
+  padding: 9px 7px !important;
+}
+table tbody tr {
+  transition: background 0.15s;
+}
+table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.045);
+}
+tr.my-row {
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.22), rgba(16, 185, 129, 0.05)) !important;
+}
+
+/* Bảng Tỷ Số Truyền Hình Trực Tiếp */
+.tv-scorebug {
+  background: linear-gradient(90deg, #0d1527 0%, #1c1033 50%, #0d1527 100%) !important;
+  border: 1.5px solid rgba(251, 191, 36, 0.45) !important;
+  position: relative;
+  overflow: hidden;
+}
+.tv-scorebug::after {
+  content: "LIVE HD";
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 4px;
+  letter-spacing: 1px;
+  animation: livePulse 1.4s infinite;
+}
+@keyframes livePulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+/* Hiệu ứng Ăn Mừng Bàn Thắng Toàn Màn Hình */
+#goal-flash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.32) 0%, rgba(0, 0, 0, 0.65) 80%);
+}
+.goal-flash-text {
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: clamp(38px, 8vw, 74px);
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #fbbf24;
+  text-shadow: 0 0 30px rgba(251, 191, 36, 0.9), 0 8px 25px #000;
+  animation: goalZoom 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes goalZoom {
+  0% { transform: scale(0.3) rotate(-4deg); opacity: 0; }
+  35% { transform: scale(1.12) rotate(0deg); opacity: 1; }
+  80% { transform: scale(1.0); opacity: 1; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+/* Thẻ Cầu Thủ FUT Ultimate Card */
+.fut-card-mini {
+  background: linear-gradient(155deg, #423311 0%, #171309 55%, #0c1829 100%);
+  border: 1.5px solid #fbbf24;
+  border-radius: 14px;
+  padding: 12px;
+  width: 145px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+  position: relative;
+  margin: 0 auto;
+}
+.fut-card-mini.icon-tier {
+  background: linear-gradient(155deg, #064e3b 0%, #091926 60%, #292008 100%);
+  border-color: #34d399;
+}
+
+/* Nút Đổi Chủ Đề Màu Sắc */
+.theme-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid rgba(255, 255, 255, 0.65);
+  display: inline-block;
+  vertical-align: middle;
+}
+body.theme-pl {
+  --em: #00ff85;
+  --gold: #e90052;
+  background: radial-gradient(circle at 15% 10%, rgba(55, 0, 60, 0.75), transparent 45%),
+              radial-gradient(circle at 85% 15%, rgba(233, 0, 82, 0.18), transparent 40%), #07030d !important;
+}
+body.theme-ucl {
+  --em: #38bdf8;
+  --gold: #facc15;
+  background: radial-gradient(circle at 20% 12%, rgba(29, 78, 216, 0.35), transparent 45%),
+              radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.16), transparent 40%), #030714 !important;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: rgba(8, 14, 26, 0.6); }
+::-webkit-scrollbar-thumb { background: #1e3352; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--em); }

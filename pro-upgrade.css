@@ -1,0 +1,53 @@
+/* GIAO DIỆN MỞ RỘNG PRO MANAGER 2026 */
+.bottom-nav {
+  grid-template-columns: repeat(9, minmax(64px, 1fr)) !important;
+  overflow-x: auto;
+}
+
+.weather-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #0f172a; border: 1px solid #334155; color: #38bdf8;
+  padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 800;
+}
+
+.psr-alert {
+  background: linear-gradient(90deg, #450a0a, #1e1b4b);
+  border: 1px solid #ef4444; color: #fca5a5;
+  padding: 8px 12px; border-radius: 10px; font-size: 12px; margin-bottom: 10px;
+}
+
+.news-item {
+  background: #08101d; border-left: 3px solid var(--em);
+  border-radius: 8px; padding: 10px 12px; margin-bottom: 8px;
+}
+.news-item.breaking { border-left-color: var(--gold); background: #17160d; }
+.news-item.transfer { border-left-color: #38bdf8; }
+.news-source { font-size: 10px; font-weight: 900; text-transform: uppercase; letter-spacing: .6px; color: var(--gold); }
+.fan-reply { font-size: 11px; color: #94a3b8; margin-top: 5px; padding-left: 8px; border-left: 2px solid #1e293b; }
+
+.trait-chip {
+  display: inline-block; background: #1e293b; color: #fbbf24;
+  border: 1px solid #fbbf2455; border-radius: 6px; padding: 2px 7px;
+  font-size: 10.5px; font-weight: 700; margin: 2px;
+}
+
+.deadline-banner {
+  background: linear-gradient(135deg, #78350f, #111827);
+  border: 2px solid #fbbf24; border-radius: 12px; padding: 12px; margin-bottom: 12px;
+}
+
+/* Đổi chấm cầu thủ sân chiến thuật sang Áo đấu SVG */
+.p-avatar.kit-mode {
+  background: transparent !important; border: none !important;
+  width: 42px !important; height: 42px !important;
+}
+
+.staff-card {
+  background: #08101d; border: 1px solid var(--border);
+  border-radius: 11px; padding: 11px; display: flex; flex-direction: column; gap: 6px;
+}
+
+.radar-wrap {
+  display: flex; align-items: center; justify-content: center; flex-direction: column;
+  background: #070e1a; border-radius: 12px; padding: 10px; border: 1px solid #1e293b;
+}
